@@ -1,0 +1,1129 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "variables": {
+    "location": {
+      "value": "eastus"
+    },
+    "rg_name": {
+      "value": "ecommerce-rg"
+    }
+  },
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "ecommerce-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_virtual_network.vnet",
+          "mode": "managed",
+          "type": "azurerm_virtual_network",
+          "name": "vnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "address_space": [
+              "10.1.0.0/16"
+            ],
+            "location": "eastus",
+            "name": "ecommerce-vnet",
+            "resource_group_name": "ecommerce-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "address_space": [
+              false
+            ],
+            "subnet": []
+          }
+        },
+        {
+          "address": "azurerm_subnet.web",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "web",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "address_prefixes": [
+              "10.1.1.0/24"
+            ],
+            "name": "web-subnet",
+            "resource_group_name": "ecommerce-rg",
+            "virtual_network_name": "ecommerce-vnet",
+            "delegation": [],
+            "service_endpoint_policy_ids": null,
+            "service_endpoints": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "address_prefixes": [
+              false
+            ],
+            "delegation": []
+          }
+        },
+        {
+          "address": "azurerm_subnet.data",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "address_prefixes": [
+              "10.1.2.0/24"
+            ],
+            "name": "data-subnet",
+            "resource_group_name": "ecommerce-rg",
+            "virtual_network_name": "ecommerce-vnet",
+            "delegation": [],
+            "service_endpoint_policy_ids": null,
+            "service_endpoints": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "address_prefixes": [
+              false
+            ],
+            "delegation": []
+          }
+        },
+        {
+          "address": "azurerm_network_security_group.web_nsg",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "web_nsg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "web-nsg",
+            "resource_group_name": "ecommerce-rg",
+            "tags": null,
+            "timeouts": null,
+            "security_rule": [
+              {
+                "access": "Allow",
+                "description": "",
+                "destination_address_prefix": "*",
+                "destination_address_prefixes": [],
+                "destination_application_security_group_ids": [],
+                "destination_port_range": "443",
+                "destination_port_ranges": [],
+                "direction": "Inbound",
+                "name": "allow-https",
+                "priority": 100,
+                "protocol": "Tcp",
+                "source_address_prefix": "*",
+                "source_address_prefixes": [],
+                "source_application_security_group_ids": [],
+                "source_port_range": "*",
+                "source_port_ranges": []
+              }
+            ]
+          },
+          "sensitive_values": {
+            "security_rule": [
+              {}
+            ]
+          }
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.web_assoc",
+          "mode": "managed",
+          "type": "azurerm_subnet_network_security_group_association",
+          "name": "web_assoc",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_public_ip.lb_pip",
+          "mode": "managed",
+          "type": "azurerm_public_ip",
+          "name": "lb_pip",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "allocation_method": "Static",
+            "location": "eastus",
+            "name": "lb-public-ip",
+            "resource_group_name": "ecommerce-rg",
+            "sku": "Standard",
+            "sku_tier": "Regional",
+            "tags": null,
+            "timeouts": null,
+            "zones": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_lb.lb",
+          "mode": "managed",
+          "type": "azurerm_lb",
+          "name": "lb",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "ecommerce-lb",
+            "resource_group_name": "ecommerce-rg",
+            "sku": "Standard",
+            "sku_tier": "Regional",
+            "tags": null,
+            "timeouts": null,
+            "frontend_ip_configuration": [
+              {
+                "name": "PublicIPAddress",
+                "private_ip_address_allocation": "Dynamic",
+                "zones": null
+              }
+            ]
+          },
+          "sensitive_values": {
+            "frontend_ip_configuration": [
+              {}
+            ]
+          }
+        },
+        {
+          "address": "azurerm_service_plan.plan",
+          "mode": "managed",
+          "type": "azurerm_service_plan",
+          "name": "plan",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "app_service_environment_id": null,
+            "location": "eastus",
+            "name": "ecommerce-plan",
+            "os_type": "Windows",
+            "sku_name": "P2v3",
+            "per_site_scaling_enabled": false,
+            "premium_plan_auto_scale_enabled": false,
+            "resource_group_name": "ecommerce-rg",
+            "tags": null,
+            "timeouts": null,
+            "worker_count": 2,
+            "zone_balancing_enabled": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_windows_web_app.store",
+          "mode": "managed",
+          "type": "azurerm_windows_web_app",
+          "name": "store",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "location": "eastus",
+            "name": "ecommerce-store",
+            "resource_group_name": "ecommerce-rg",
+            "tags": null,
+            "timeouts": null,
+            "https_only": false
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_windows_web_app.admin",
+          "mode": "managed",
+          "type": "azurerm_windows_web_app",
+          "name": "admin",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "location": "eastus",
+            "name": "ecommerce-admin",
+            "resource_group_name": "ecommerce-rg",
+            "tags": null,
+            "timeouts": null,
+            "https_only": false
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_server.sql",
+          "mode": "managed",
+          "type": "azurerm_mssql_server",
+          "name": "sql",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "administrator_login": "sqladmin",
+            "location": "eastus",
+            "name": "ecommerce-sql-prod",
+            "resource_group_name": "ecommerce-rg",
+            "tags": null,
+            "timeouts": null,
+            "version": "12.0",
+            "public_network_access_enabled": true
+          },
+          "sensitive_values": {
+            "administrator_login_password": true
+          }
+        },
+        {
+          "address": "azurerm_mssql_database.db",
+          "mode": "managed",
+          "type": "azurerm_mssql_database",
+          "name": "db",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "create_mode": "Default",
+            "elastic_pool_id": null,
+            "geo_backup_enabled": true,
+            "identity": [],
+            "import": [],
+            "name": "ecommercedb",
+            "sku_name": "S2",
+            "storage_account_type": "Geo",
+            "tags": null,
+            "timeouts": null,
+            "transparent_data_encryption_enabled": true,
+            "transparent_data_encryption_key_automatic_rotation_enabled": false,
+            "transparent_data_encryption_key_vault_key_id": null,
+            "recover_database_id": null,
+            "recovery_point_id": null,
+            "restore_dropped_database_id": null,
+            "restore_long_term_retention_backup_id": null
+          },
+          "sensitive_values": {
+            "identity": [],
+            "import": []
+          }
+        },
+        {
+          "address": "azurerm_redis_cache.cache",
+          "mode": "managed",
+          "type": "azurerm_redis_cache",
+          "name": "cache",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "capacity": 1,
+            "enable_non_ssl_port": false,
+            "family": "C",
+            "location": "eastus",
+            "minimum_tls_version": "1.2",
+            "name": "ecommerce-redis",
+            "resource_group_name": "ecommerce-rg",
+            "sku_name": "Standard",
+            "tags": null,
+            "timeouts": null,
+            "shard_count": 0
+          },
+          "sensitive_values": {
+            "access_keys_authentication_enabled": false,
+            "patch_schedule": [],
+            "redis_configuration": [
+              {}
+            ]
+          }
+        },
+        {
+          "address": "azurerm_application_insights.appinsights",
+          "mode": "managed",
+          "type": "azurerm_application_insights",
+          "name": "appinsights",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "application_type": "web",
+            "location": "eastus",
+            "name": "ecommerce-appinsights",
+            "resource_group_name": "ecommerce-rg",
+            "tags": null,
+            "timeouts": null,
+            "daily_data_cap_in_gb": 100,
+            "daily_data_cap_notifications_disabled": false,
+            "disable_ip_masking": false,
+            "force_customer_storage_for_profiler": false,
+            "internet_ingestion_enabled": true,
+            "internet_query_enabled": true,
+            "local_authentication_disabled": false,
+            "retention_in_days": 90,
+            "sampling_percentage": 100,
+            "workspace_id": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_key_vault.kv",
+          "mode": "managed",
+          "type": "azurerm_key_vault",
+          "name": "kv",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "enabled_for_deployment": null,
+            "enabled_for_disk_encryption": null,
+            "enabled_for_template_deployment": null,
+            "location": "eastus",
+            "name": "ecommerce-kv-prod",
+            "public_network_access_enabled": true,
+            "purge_protection_enabled": null,
+            "resource_group_name": "ecommerce-rg",
+            "sku_name": "standard",
+            "soft_delete_retention_days": 90,
+            "tags": null,
+            "tenant_id": "00000000-0000-0000-0000-000000000000",
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "access_policy": [],
+            "contact": [],
+            "network_acls": []
+          }
+        },
+        {
+          "address": "azurerm_servicebus_namespace.sb",
+          "mode": "managed",
+          "type": "azurerm_servicebus_namespace",
+          "name": "sb",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "capacity": 0,
+            "location": "eastus",
+            "name": "ecommerce-servicebus",
+            "resource_group_name": "ecommerce-rg",
+            "sku": "Standard",
+            "tags": null,
+            "timeouts": null,
+            "local_auth_enabled": true,
+            "minimum_tls_version": "1.2",
+            "premium_messaging_partitions": 0,
+            "public_network_access_enabled": true
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_private_endpoint.sql_pe",
+          "mode": "managed",
+          "type": "azurerm_private_endpoint",
+          "name": "sql_pe",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "custom_network_interface_name": null,
+            "ip_configuration": [],
+            "location": "eastus",
+            "name": "sql-private-endpoint",
+            "private_dns_zone_group": [],
+            "resource_group_name": "ecommerce-rg",
+            "tags": null,
+            "timeouts": null,
+            "private_service_connection": [
+              {
+                "is_manual_connection": false,
+                "name": "sql-connection",
+                "private_connection_resource_alias": null,
+                "request_message": null,
+                "subresource_names": [
+                  "sqlServer"
+                ]
+              }
+            ]
+          },
+          "sensitive_values": {
+            "custom_dns_configs": [],
+            "ip_configuration": [],
+            "network_interface": [],
+            "private_dns_zone_configs": [],
+            "private_dns_zone_group": [],
+            "private_service_connection": [
+              {
+                "subresource_names": [
+                  false
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "address": "azurerm_private_dns_zone.sql_dns",
+          "mode": "managed",
+          "type": "azurerm_private_dns_zone",
+          "name": "sql_dns",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "privatelink.database.windows.net",
+            "resource_group_name": "ecommerce-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "soa_record": []
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "eastus",
+          "name": "ecommerce-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.vnet",
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "vnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_space": [
+            "10.1.0.0/16"
+          ],
+          "location": "eastus",
+          "name": "ecommerce-vnet",
+          "resource_group_name": "ecommerce-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "address_space": [
+            false
+          ],
+          "subnet": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.web",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_prefixes": [
+            "10.1.1.0/24"
+          ],
+          "name": "web-subnet",
+          "resource_group_name": "ecommerce-rg",
+          "virtual_network_name": "ecommerce-vnet",
+          "delegation": [],
+          "service_endpoint_policy_ids": null,
+          "service_endpoints": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "address_prefixes": [
+            false
+          ],
+          "delegation": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.data",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_prefixes": [
+            "10.1.2.0/24"
+          ],
+          "name": "data-subnet",
+          "resource_group_name": "ecommerce-rg",
+          "virtual_network_name": "ecommerce-vnet",
+          "delegation": [],
+          "service_endpoint_policy_ids": null,
+          "service_endpoints": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "address_prefixes": [
+            false
+          ],
+          "delegation": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.web_nsg",
+      "mode": "managed",
+      "type": "azurerm_network_security_group",
+      "name": "web_nsg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "eastus",
+          "name": "web-nsg",
+          "resource_group_name": "ecommerce-rg",
+          "tags": null,
+          "timeouts": null,
+          "security_rule": [
+            {
+              "access": "Allow",
+              "description": "",
+              "destination_address_prefix": "*",
+              "destination_address_prefixes": [],
+              "destination_application_security_group_ids": [],
+              "destination_port_range": "443",
+              "destination_port_ranges": [],
+              "direction": "Inbound",
+              "name": "allow-https",
+              "priority": 100,
+              "protocol": "Tcp",
+              "source_address_prefix": "*",
+              "source_address_prefixes": [],
+              "source_application_security_group_ids": [],
+              "source_port_range": "*",
+              "source_port_ranges": []
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "security_rule": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.web_assoc",
+      "mode": "managed",
+      "type": "azurerm_subnet_network_security_group_association",
+      "name": "web_assoc",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_public_ip.lb_pip",
+      "mode": "managed",
+      "type": "azurerm_public_ip",
+      "name": "lb_pip",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "allocation_method": "Static",
+          "location": "eastus",
+          "name": "lb-public-ip",
+          "resource_group_name": "ecommerce-rg",
+          "sku": "Standard",
+          "sku_tier": "Regional",
+          "tags": null,
+          "timeouts": null,
+          "zones": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_lb.lb",
+      "mode": "managed",
+      "type": "azurerm_lb",
+      "name": "lb",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "eastus",
+          "name": "ecommerce-lb",
+          "resource_group_name": "ecommerce-rg",
+          "sku": "Standard",
+          "sku_tier": "Regional",
+          "tags": null,
+          "timeouts": null,
+          "frontend_ip_configuration": [
+            {
+              "name": "PublicIPAddress",
+              "private_ip_address_allocation": "Dynamic",
+              "zones": null
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "frontend_ip_configuration": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_service_plan.plan",
+      "mode": "managed",
+      "type": "azurerm_service_plan",
+      "name": "plan",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "app_service_environment_id": null,
+          "location": "eastus",
+          "name": "ecommerce-plan",
+          "os_type": "Windows",
+          "sku_name": "P2v3",
+          "per_site_scaling_enabled": false,
+          "premium_plan_auto_scale_enabled": false,
+          "resource_group_name": "ecommerce-rg",
+          "tags": null,
+          "timeouts": null,
+          "worker_count": 2,
+          "zone_balancing_enabled": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_windows_web_app.store",
+      "mode": "managed",
+      "type": "azurerm_windows_web_app",
+      "name": "store",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "eastus",
+          "name": "ecommerce-store",
+          "resource_group_name": "ecommerce-rg",
+          "tags": null,
+          "timeouts": null,
+          "https_only": false
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_windows_web_app.admin",
+      "mode": "managed",
+      "type": "azurerm_windows_web_app",
+      "name": "admin",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "eastus",
+          "name": "ecommerce-admin",
+          "resource_group_name": "ecommerce-rg",
+          "tags": null,
+          "timeouts": null,
+          "https_only": false
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_mssql_server.sql",
+      "mode": "managed",
+      "type": "azurerm_mssql_server",
+      "name": "sql",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "administrator_login": "sqladmin",
+          "location": "eastus",
+          "name": "ecommerce-sql-prod",
+          "resource_group_name": "ecommerce-rg",
+          "tags": null,
+          "timeouts": null,
+          "version": "12.0",
+          "public_network_access_enabled": true
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "administrator_login_password": true
+        }
+      }
+    },
+    {
+      "address": "azurerm_mssql_database.db",
+      "mode": "managed",
+      "type": "azurerm_mssql_database",
+      "name": "db",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "create_mode": "Default",
+          "elastic_pool_id": null,
+          "geo_backup_enabled": true,
+          "identity": [],
+          "import": [],
+          "name": "ecommercedb",
+          "sku_name": "S2",
+          "storage_account_type": "Geo",
+          "tags": null,
+          "timeouts": null,
+          "transparent_data_encryption_enabled": true,
+          "transparent_data_encryption_key_automatic_rotation_enabled": false,
+          "transparent_data_encryption_key_vault_key_id": null,
+          "recover_database_id": null,
+          "recovery_point_id": null,
+          "restore_dropped_database_id": null,
+          "restore_long_term_retention_backup_id": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "identity": [],
+          "import": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_redis_cache.cache",
+      "mode": "managed",
+      "type": "azurerm_redis_cache",
+      "name": "cache",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "capacity": 1,
+          "enable_non_ssl_port": false,
+          "family": "C",
+          "location": "eastus",
+          "minimum_tls_version": "1.2",
+          "name": "ecommerce-redis",
+          "resource_group_name": "ecommerce-rg",
+          "sku_name": "Standard",
+          "tags": null,
+          "timeouts": null,
+          "shard_count": 0
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "access_keys_authentication_enabled": false,
+          "patch_schedule": [],
+          "redis_configuration": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_application_insights.appinsights",
+      "mode": "managed",
+      "type": "azurerm_application_insights",
+      "name": "appinsights",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "application_type": "web",
+          "location": "eastus",
+          "name": "ecommerce-appinsights",
+          "resource_group_name": "ecommerce-rg",
+          "tags": null,
+          "timeouts": null,
+          "daily_data_cap_in_gb": 100,
+          "daily_data_cap_notifications_disabled": false,
+          "disable_ip_masking": false,
+          "force_customer_storage_for_profiler": false,
+          "internet_ingestion_enabled": true,
+          "internet_query_enabled": true,
+          "local_authentication_disabled": false,
+          "retention_in_days": 90,
+          "sampling_percentage": 100,
+          "workspace_id": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_key_vault.kv",
+      "mode": "managed",
+      "type": "azurerm_key_vault",
+      "name": "kv",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "enabled_for_deployment": null,
+          "enabled_for_disk_encryption": null,
+          "enabled_for_template_deployment": null,
+          "location": "eastus",
+          "name": "ecommerce-kv-prod",
+          "public_network_access_enabled": true,
+          "purge_protection_enabled": null,
+          "resource_group_name": "ecommerce-rg",
+          "sku_name": "standard",
+          "soft_delete_retention_days": 90,
+          "tags": null,
+          "tenant_id": "00000000-0000-0000-0000-000000000000",
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "access_policy": [],
+          "contact": [],
+          "network_acls": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_servicebus_namespace.sb",
+      "mode": "managed",
+      "type": "azurerm_servicebus_namespace",
+      "name": "sb",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "capacity": 0,
+          "location": "eastus",
+          "name": "ecommerce-servicebus",
+          "resource_group_name": "ecommerce-rg",
+          "sku": "Standard",
+          "tags": null,
+          "timeouts": null,
+          "local_auth_enabled": true,
+          "minimum_tls_version": "1.2",
+          "premium_messaging_partitions": 0,
+          "public_network_access_enabled": true
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_private_endpoint.sql_pe",
+      "mode": "managed",
+      "type": "azurerm_private_endpoint",
+      "name": "sql_pe",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "custom_network_interface_name": null,
+          "ip_configuration": [],
+          "location": "eastus",
+          "name": "sql-private-endpoint",
+          "private_dns_zone_group": [],
+          "resource_group_name": "ecommerce-rg",
+          "tags": null,
+          "timeouts": null,
+          "private_service_connection": [
+            {
+              "is_manual_connection": false,
+              "name": "sql-connection",
+              "private_connection_resource_alias": null,
+              "request_message": null,
+              "subresource_names": [
+                "sqlServer"
+              ]
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "custom_dns_configs": [],
+          "ip_configuration": [],
+          "network_interface": [],
+          "private_dns_zone_configs": [],
+          "private_dns_zone_group": [],
+          "private_service_connection": [
+            {
+              "subresource_names": [
+                false
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_private_dns_zone.sql_dns",
+      "mode": "managed",
+      "type": "azurerm_private_dns_zone",
+      "name": "sql_dns",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "privatelink.database.windows.net",
+          "resource_group_name": "ecommerce-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "soa_record": []
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": []
+    }
+  },
+  "timestamp": "2024-04-03T00:00:00Z"
+}

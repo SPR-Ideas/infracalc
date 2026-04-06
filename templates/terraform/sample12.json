@@ -1,0 +1,416 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.7.0",
+  "variables": {},
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "rg-analytics-platform",
+          "tags": {
+            "env": "production",
+            "project": "analytics"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_mssql_managed_instance.mi",
+      "type": "azurerm_mssql_managed_instance",
+      "name": "mi",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "mi-analytics-prod",
+          "sku_name": "GP_Gen5_8",
+          "storage_size_in_gb": 256,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_stream_analytics_job.analytics",
+      "type": "azurerm_stream_analytics_job",
+      "name": "analytics",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "asa-analytics-prod",
+          "streaming_units": 12,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_eventhub_namespace.events",
+      "type": "azurerm_eventhub_namespace",
+      "name": "events",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "evhns-analytics-prod",
+          "sku": "Standard",
+          "capacity": 10,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.datalake",
+      "type": "azurerm_storage_account",
+      "name": "datalake",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "stadatalakeprod",
+          "account_tier": "Standard",
+          "account_replication_type": "LRS",
+          "account_kind": "StorageV2",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_databricks_workspace.dbricks",
+      "type": "azurerm_databricks_workspace",
+      "name": "dbricks",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "dbw-analytics-prod",
+          "sku": "premium",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_search_service.search",
+      "type": "azurerm_search_service",
+      "name": "search",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "search-analytics",
+          "sku": "standard2",
+          "replica_count": 1,
+          "partition_count": 2,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_cognitive_account.computer_vision",
+      "type": "azurerm_cognitive_account",
+      "name": "computer_vision",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "cog-computer-vision",
+          "kind": "ComputerVision",
+          "sku_name": "S1",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_service_plan.asp",
+      "type": "azurerm_service_plan",
+      "name": "asp",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "asp-analytics-api",
+          "sku_name": "P3v3",
+          "os_type": "Linux",
+          "worker_count": 3,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.law",
+      "type": "azurerm_log_analytics_workspace",
+      "name": "law",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "law-analytics-prod",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_application_insights.appi",
+      "type": "azurerm_application_insights",
+      "name": "appi",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "appi-analytics-prod",
+          "application_type": "web",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.kv",
+      "type": "azurerm_key_vault",
+      "name": "kv",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "kv-analytics-prod",
+          "sku_name": "premium",
+          "tags": {}
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "azurerm": {
+        "name": "azurerm",
+        "full_name": "registry.terraform.io/hashicorp/azurerm",
+        "version_constraint": "~> 3.0"
+      }
+    },
+    "root_module": {}
+  },
+  "timestamp": "2024-04-03T00:00:00Z",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "rg-analytics-platform",
+            "tags": {
+              "env": "production",
+              "project": "analytics"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_managed_instance.mi",
+          "mode": "managed",
+          "type": "azurerm_mssql_managed_instance",
+          "name": "mi",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "mi-analytics-prod",
+            "sku_name": "GP_Gen5_8",
+            "storage_size_in_gb": 256,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_stream_analytics_job.analytics",
+          "mode": "managed",
+          "type": "azurerm_stream_analytics_job",
+          "name": "analytics",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "asa-analytics-prod",
+            "streaming_units": 12,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_eventhub_namespace.events",
+          "mode": "managed",
+          "type": "azurerm_eventhub_namespace",
+          "name": "events",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "evhns-analytics-prod",
+            "sku": "Standard",
+            "capacity": 10,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_storage_account.datalake",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "datalake",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "stadatalakeprod",
+            "account_tier": "Standard",
+            "account_replication_type": "LRS",
+            "account_kind": "StorageV2",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_databricks_workspace.dbricks",
+          "mode": "managed",
+          "type": "azurerm_databricks_workspace",
+          "name": "dbricks",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "dbw-analytics-prod",
+            "sku": "premium",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_search_service.search",
+          "mode": "managed",
+          "type": "azurerm_search_service",
+          "name": "search",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "search-analytics",
+            "sku": "standard2",
+            "replica_count": 1,
+            "partition_count": 2,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_cognitive_account.computer_vision",
+          "mode": "managed",
+          "type": "azurerm_cognitive_account",
+          "name": "computer_vision",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "cog-computer-vision",
+            "kind": "ComputerVision",
+            "sku_name": "S1",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_service_plan.asp",
+          "mode": "managed",
+          "type": "azurerm_service_plan",
+          "name": "asp",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "asp-analytics-api",
+            "sku_name": "P3v3",
+            "os_type": "Linux",
+            "worker_count": 3,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.law",
+          "mode": "managed",
+          "type": "azurerm_log_analytics_workspace",
+          "name": "law",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "law-analytics-prod",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_application_insights.appi",
+          "mode": "managed",
+          "type": "azurerm_application_insights",
+          "name": "appi",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "appi-analytics-prod",
+            "application_type": "web",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_key_vault.kv",
+          "mode": "managed",
+          "type": "azurerm_key_vault",
+          "name": "kv",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "kv-analytics-prod",
+            "sku_name": "premium",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  }
+}

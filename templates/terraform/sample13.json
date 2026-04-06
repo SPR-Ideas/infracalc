@@ -1,0 +1,456 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.7.0",
+  "variables": {},
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "rg-enterprise-conn",
+          "tags": {
+            "env": "production",
+            "project": "enterprise-connectivity"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_mssql_managed_instance.mi_primary",
+      "type": "azurerm_mssql_managed_instance",
+      "name": "mi_primary",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "mi-enterprise-primary",
+          "sku_name": "BC_Gen5_16",
+          "storage_size_in_gb": 1024,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network_gateway.vpn",
+      "type": "azurerm_virtual_network_gateway",
+      "name": "vpn",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "vgw-enterprise",
+          "sku": "VpnGw3",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_firewall.fw",
+      "type": "azurerm_firewall",
+      "name": "fw",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "afw-enterprise",
+          "sku_tier": "Premium",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_ddos_protection_plan.ddos",
+      "type": "azurerm_network_ddos_protection_plan",
+      "name": "ddos",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "ddos-enterprise",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_traffic_manager_profile.tm",
+      "type": "azurerm_traffic_manager_profile",
+      "name": "tm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "global",
+          "name": "tm-enterprise",
+          "traffic_routing_method": "Weighted",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_api_management.apim",
+      "type": "azurerm_api_management",
+      "name": "apim",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "apim-enterprise",
+          "sku_name": "Premium_2",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_servicebus_namespace.sb",
+      "type": "azurerm_servicebus_namespace",
+      "name": "sb",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "sb-enterprise-prod",
+          "sku": "Premium",
+          "capacity": 4,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_bastion_host.bastion",
+      "type": "azurerm_bastion_host",
+      "name": "bastion",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "bastion-enterprise",
+          "sku": "Standard",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_private_endpoint.sql_pe",
+      "type": "azurerm_private_endpoint",
+      "name": "sql_pe",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "pe-sql-enterprise",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_private_endpoint.sb_pe",
+      "type": "azurerm_private_endpoint",
+      "name": "sb_pe",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "pe-sb-enterprise",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_private_dns_zone.sql_dns",
+      "type": "azurerm_private_dns_zone",
+      "name": "sql_dns",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "global",
+          "name": "privatelink.database.windows.net",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.kv",
+      "type": "azurerm_key_vault",
+      "name": "kv",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "kv-enterprise-prod",
+          "sku_name": "premium",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.law",
+      "type": "azurerm_log_analytics_workspace",
+      "name": "law",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "westus",
+          "name": "law-enterprise-prod",
+          "tags": {}
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "azurerm": {
+        "name": "azurerm",
+        "full_name": "registry.terraform.io/hashicorp/azurerm",
+        "version_constraint": "~> 3.0"
+      }
+    },
+    "root_module": {}
+  },
+  "timestamp": "2024-04-03T00:00:00Z",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "rg-enterprise-conn",
+            "tags": {
+              "env": "production",
+              "project": "enterprise-connectivity"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_managed_instance.mi_primary",
+          "mode": "managed",
+          "type": "azurerm_mssql_managed_instance",
+          "name": "mi_primary",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "mi-enterprise-primary",
+            "sku_name": "BC_Gen5_16",
+            "storage_size_in_gb": 1024,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_virtual_network_gateway.vpn",
+          "mode": "managed",
+          "type": "azurerm_virtual_network_gateway",
+          "name": "vpn",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "vgw-enterprise",
+            "sku": "VpnGw3",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_firewall.fw",
+          "mode": "managed",
+          "type": "azurerm_firewall",
+          "name": "fw",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "afw-enterprise",
+            "sku_tier": "Premium",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_network_ddos_protection_plan.ddos",
+          "mode": "managed",
+          "type": "azurerm_network_ddos_protection_plan",
+          "name": "ddos",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "ddos-enterprise",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_traffic_manager_profile.tm",
+          "mode": "managed",
+          "type": "azurerm_traffic_manager_profile",
+          "name": "tm",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "global",
+            "name": "tm-enterprise",
+            "traffic_routing_method": "Weighted",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_api_management.apim",
+          "mode": "managed",
+          "type": "azurerm_api_management",
+          "name": "apim",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "apim-enterprise",
+            "sku_name": "Premium_2",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_servicebus_namespace.sb",
+          "mode": "managed",
+          "type": "azurerm_servicebus_namespace",
+          "name": "sb",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "sb-enterprise-prod",
+            "sku": "Premium",
+            "capacity": 4,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_bastion_host.bastion",
+          "mode": "managed",
+          "type": "azurerm_bastion_host",
+          "name": "bastion",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "bastion-enterprise",
+            "sku": "Standard",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_private_endpoint.sql_pe",
+          "mode": "managed",
+          "type": "azurerm_private_endpoint",
+          "name": "sql_pe",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "pe-sql-enterprise",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_private_endpoint.sb_pe",
+          "mode": "managed",
+          "type": "azurerm_private_endpoint",
+          "name": "sb_pe",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "pe-sb-enterprise",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_private_dns_zone.sql_dns",
+          "mode": "managed",
+          "type": "azurerm_private_dns_zone",
+          "name": "sql_dns",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "global",
+            "name": "privatelink.database.windows.net",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_key_vault.kv",
+          "mode": "managed",
+          "type": "azurerm_key_vault",
+          "name": "kv",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "kv-enterprise-prod",
+            "sku_name": "premium",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.law",
+          "mode": "managed",
+          "type": "azurerm_log_analytics_workspace",
+          "name": "law",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus",
+            "name": "law-enterprise-prod",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,496 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.7.0",
+  "variables": {},
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "rg-global-delivery",
+          "tags": {
+            "env": "production",
+            "project": "global-delivery"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_cdn_profile.cdn",
+      "type": "azurerm_cdn_profile",
+      "name": "cdn",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "global",
+          "name": "cdn-global-delivery",
+          "sku": [
+            {
+              "name": "Standard_Microsoft"
+            }
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_traffic_manager_profile.tm",
+      "type": "azurerm_traffic_manager_profile",
+      "name": "tm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "global",
+          "name": "tm-global-delivery",
+          "traffic_routing_method": "Geographic",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_application_gateway.agw",
+      "type": "azurerm_application_gateway",
+      "name": "agw",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "agw-global-delivery",
+          "sku": [
+            {
+              "tier": "WAF_v2",
+              "capacity": 3
+            }
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_search_service.search_us",
+      "type": "azurerm_search_service",
+      "name": "search_us",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "search-delivery-us",
+          "sku": "standard",
+          "replica_count": 3,
+          "partition_count": 1,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_stream_analytics_job.clickstream",
+      "type": "azurerm_stream_analytics_job",
+      "name": "clickstream",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "asa-clickstream",
+          "streaming_units": 6,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_eventhub_namespace.clickstream",
+      "type": "azurerm_eventhub_namespace",
+      "name": "clickstream",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "evhns-clickstream",
+          "sku": "Standard",
+          "capacity": 4,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_redis_cache.cache",
+      "type": "azurerm_redis_cache",
+      "name": "cache",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "redis-global-delivery",
+          "family": "C",
+          "capacity": 2,
+          "sku_name": "Standard",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_mssql_database.catalog",
+      "type": "azurerm_mssql_database",
+      "name": "catalog",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "sqldb-catalog",
+          "sku_name": "GP_Gen5_4",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_cognitive_account.translator",
+      "type": "azurerm_cognitive_account",
+      "name": "translator",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "cog-translator",
+          "kind": "TextTranslation",
+          "sku_name": "S1",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.assets",
+      "type": "azurerm_storage_account",
+      "name": "assets",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "staglobalassets",
+          "account_tier": "Standard",
+          "account_replication_type": "GRS",
+          "account_kind": "StorageV2",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.pip_agw",
+      "type": "azurerm_public_ip",
+      "name": "pip_agw",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "pip-agw-global",
+          "sku": "Standard",
+          "allocation_method": "Static",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_application_insights.appi",
+      "type": "azurerm_application_insights",
+      "name": "appi",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "appi-global-delivery",
+          "application_type": "web",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.law",
+      "type": "azurerm_log_analytics_workspace",
+      "name": "law",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus",
+          "name": "law-global-delivery",
+          "tags": {}
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "azurerm": {
+        "name": "azurerm",
+        "full_name": "registry.terraform.io/hashicorp/azurerm",
+        "version_constraint": "~> 3.0"
+      }
+    },
+    "root_module": {}
+  },
+  "timestamp": "2024-04-03T00:00:00Z",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "rg-global-delivery",
+            "tags": {
+              "env": "production",
+              "project": "global-delivery"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_cdn_profile.cdn",
+          "mode": "managed",
+          "type": "azurerm_cdn_profile",
+          "name": "cdn",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "global",
+            "name": "cdn-global-delivery",
+            "sku": [
+              {
+                "name": "Standard_Microsoft"
+              }
+            ],
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_traffic_manager_profile.tm",
+          "mode": "managed",
+          "type": "azurerm_traffic_manager_profile",
+          "name": "tm",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "global",
+            "name": "tm-global-delivery",
+            "traffic_routing_method": "Geographic",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_application_gateway.agw",
+          "mode": "managed",
+          "type": "azurerm_application_gateway",
+          "name": "agw",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "agw-global-delivery",
+            "sku": [
+              {
+                "tier": "WAF_v2",
+                "capacity": 3
+              }
+            ],
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_search_service.search_us",
+          "mode": "managed",
+          "type": "azurerm_search_service",
+          "name": "search_us",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "search-delivery-us",
+            "sku": "standard",
+            "replica_count": 3,
+            "partition_count": 1,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_stream_analytics_job.clickstream",
+          "mode": "managed",
+          "type": "azurerm_stream_analytics_job",
+          "name": "clickstream",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "asa-clickstream",
+            "streaming_units": 6,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_eventhub_namespace.clickstream",
+          "mode": "managed",
+          "type": "azurerm_eventhub_namespace",
+          "name": "clickstream",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "evhns-clickstream",
+            "sku": "Standard",
+            "capacity": 4,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_redis_cache.cache",
+          "mode": "managed",
+          "type": "azurerm_redis_cache",
+          "name": "cache",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "redis-global-delivery",
+            "family": "C",
+            "capacity": 2,
+            "sku_name": "Standard",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_database.catalog",
+          "mode": "managed",
+          "type": "azurerm_mssql_database",
+          "name": "catalog",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "sqldb-catalog",
+            "sku_name": "GP_Gen5_4",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_cognitive_account.translator",
+          "mode": "managed",
+          "type": "azurerm_cognitive_account",
+          "name": "translator",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "cog-translator",
+            "kind": "TextTranslation",
+            "sku_name": "S1",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_storage_account.assets",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "assets",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "staglobalassets",
+            "account_tier": "Standard",
+            "account_replication_type": "GRS",
+            "account_kind": "StorageV2",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_public_ip.pip_agw",
+          "mode": "managed",
+          "type": "azurerm_public_ip",
+          "name": "pip_agw",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "pip-agw-global",
+            "sku": "Standard",
+            "allocation_method": "Static",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_application_insights.appi",
+          "mode": "managed",
+          "type": "azurerm_application_insights",
+          "name": "appi",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "appi-global-delivery",
+            "application_type": "web",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.law",
+          "mode": "managed",
+          "type": "azurerm_log_analytics_workspace",
+          "name": "law",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus",
+            "name": "law-global-delivery",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,853 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "variables": {
+    "location": {
+      "value": "southeastasia"
+    },
+    "rg_name": {
+      "value": "gaming-backend-rg"
+    }
+  },
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "gaming-backend-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_virtual_network.vnet",
+          "mode": "managed",
+          "type": "azurerm_virtual_network",
+          "name": "vnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "gaming-vnet",
+            "address_space": ["10.9.0.0/16"],
+            "resource_group_name": "gaming-backend-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet.game_subnet",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "game_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "game-subnet",
+            "resource_group_name": "gaming-backend-rg",
+            "virtual_network_name": "gaming-vnet",
+            "address_prefixes": ["10.9.1.0/24"],
+            "delegation": [],
+            "service_endpoints": null,
+            "service_endpoint_policy_ids": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet.vmss_subnet",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "vmss_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "vmss-subnet",
+            "resource_group_name": "gaming-backend-rg",
+            "virtual_network_name": "gaming-vnet",
+            "address_prefixes": ["10.9.2.0/23"],
+            "delegation": [],
+            "service_endpoints": null,
+            "service_endpoint_policy_ids": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_public_ip.lb_pip",
+          "mode": "managed",
+          "type": "azurerm_public_ip",
+          "name": "lb_pip",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "gaming-lb-pip",
+            "resource_group_name": "gaming-backend-rg",
+            "allocation_method": "Static",
+            "sku": "Standard",
+            "sku_tier": "Regional",
+            "zones": null,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_public_ip.server_pip",
+          "mode": "managed",
+          "type": "azurerm_public_ip",
+          "name": "server_pip",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "primary-server-pip",
+            "resource_group_name": "gaming-backend-rg",
+            "allocation_method": "Static",
+            "sku": "Standard",
+            "sku_tier": "Regional",
+            "zones": null,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_lb.game_lb",
+          "mode": "managed",
+          "type": "azurerm_lb",
+          "name": "game_lb",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "gaming-lb",
+            "resource_group_name": "gaming-backend-rg",
+            "sku": "Standard",
+            "frontend_ip_configuration": [
+              {
+                "name": "frontend"
+              }
+            ],
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_linux_virtual_machine.primary_server",
+          "mode": "managed",
+          "type": "azurerm_linux_virtual_machine",
+          "name": "primary_server",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "game-primary-server",
+            "resource_group_name": "gaming-backend-rg",
+            "size": "Standard_F16s_v2",
+            "os_disk": [
+              {
+                "caching": "ReadWrite",
+                "storage_account_type": "Premium_LRS"
+              }
+            ],
+            "admin_username": "gameadmin",
+            "network_interface_ids": [],
+            "zone": null,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_linux_virtual_machine.secondary_server",
+          "mode": "managed",
+          "type": "azurerm_linux_virtual_machine",
+          "name": "secondary_server",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "game-secondary-server",
+            "resource_group_name": "gaming-backend-rg",
+            "size": "Standard_F8s_v2",
+            "os_disk": [
+              {
+                "caching": "ReadWrite",
+                "storage_account_type": "Standard_LRS"
+              }
+            ],
+            "admin_username": "gameadmin",
+            "network_interface_ids": [],
+            "zone": null,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_linux_virtual_machine_scale_set.game_fleet",
+          "mode": "managed",
+          "type": "azurerm_linux_virtual_machine_scale_set",
+          "name": "game_fleet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "game-fleet-vmss",
+            "resource_group_name": "gaming-backend-rg",
+            "sku": "Standard_F4s_v2",
+            "instances": 6,
+            "os_disk": [
+              {
+                "caching": "ReadWrite",
+                "storage_account_type": "Standard_LRS"
+              }
+            ],
+            "network_interface": [
+              {
+                "name": "nic",
+                "primary": true,
+                "ip_configuration": [
+                  {
+                    "name": "ipconfig",
+                    "primary": true
+                  }
+                ]
+              }
+            ],
+            "admin_username": "gameadmin",
+            "upgrade_mode": "Rolling",
+            "single_placement_group": false,
+            "overprovision": true,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_redis_cache.session_cache",
+          "mode": "managed",
+          "type": "azurerm_redis_cache",
+          "name": "session_cache",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "gaming-session-redis",
+            "resource_group_name": "gaming-backend-rg",
+            "sku": [
+              {
+                "name": "Premium",
+                "family": "P",
+                "capacity": 1
+              }
+            ],
+            "minimum_tls_version": "1.2",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_cosmosdb_account.leaderboard",
+          "mode": "managed",
+          "type": "azurerm_cosmosdb_account",
+          "name": "leaderboard",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "gaming-cosmos",
+            "resource_group_name": "gaming-backend-rg",
+            "offer_type": "Standard",
+            "kind": "GlobalDocumentDB",
+            "consistency_policy": [
+              {
+                "consistency_level": "Session"
+              }
+            ],
+            "geo_location": [
+              {
+                "location": "southeastasia",
+                "failover_priority": 0
+              }
+            ],
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_cosmosdb_sql_database.game_db",
+          "mode": "managed",
+          "type": "azurerm_cosmosdb_sql_database",
+          "name": "game_db",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "account_name": "gaming-cosmos",
+            "name": "gamedb",
+            "resource_group_name": "gaming-backend-rg",
+            "throughput": 1000,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_eventhub_namespace.telemetry",
+          "mode": "managed",
+          "type": "azurerm_eventhub_namespace",
+          "name": "telemetry",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "southeastasia",
+            "name": "gaming-telemetry",
+            "resource_group_name": "gaming-backend-rg",
+            "sku": "Standard",
+            "capacity": 10,
+            "auto_inflate_enabled": false,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_container_registry.acr",
+          "mode": "managed",
+          "type": "azurerm_container_registry",
+          "name": "acr",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "location": "southeastasia",
+            "name": "gamingbackendacr",
+            "resource_group_name": "gaming-backend-rg",
+            "sku": "Standard",
+            "admin_enabled": false,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_storage_account.assets",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "assets",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 4,
+          "values": {
+            "location": "southeastasia",
+            "name": "gamingassetsstorage",
+            "resource_group_name": "gaming-backend-rg",
+            "account_tier": "Standard",
+            "account_replication_type": "LRS",
+            "account_kind": "StorageV2",
+            "min_tls_version": "TLS1_2",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "primary_access_key": true,
+            "primary_connection_string": true
+          }
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.logs",
+          "mode": "managed",
+          "type": "azurerm_log_analytics_workspace",
+          "name": "logs",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 3,
+          "values": {
+            "location": "southeastasia",
+            "name": "gaming-logs",
+            "resource_group_name": "gaming-backend-rg",
+            "sku": "PerGB2018",
+            "retention_in_days": 30,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "gaming-backend-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.vnet",
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "vnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "gaming-vnet",
+          "address_space": ["10.9.0.0/16"],
+          "resource_group_name": "gaming-backend-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet.game_subnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "game_subnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "game-subnet",
+          "resource_group_name": "gaming-backend-rg",
+          "virtual_network_name": "gaming-vnet",
+          "address_prefixes": ["10.9.1.0/24"],
+          "delegation": [],
+          "service_endpoints": null,
+          "service_endpoint_policy_ids": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet.vmss_subnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "vmss_subnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "vmss-subnet",
+          "resource_group_name": "gaming-backend-rg",
+          "virtual_network_name": "gaming-vnet",
+          "address_prefixes": ["10.9.2.0/23"],
+          "delegation": [],
+          "service_endpoints": null,
+          "service_endpoint_policy_ids": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_public_ip.lb_pip",
+      "mode": "managed",
+      "type": "azurerm_public_ip",
+      "name": "lb_pip",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "gaming-lb-pip",
+          "resource_group_name": "gaming-backend-rg",
+          "allocation_method": "Static",
+          "sku": "Standard",
+          "sku_tier": "Regional",
+          "zones": null,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_public_ip.server_pip",
+      "mode": "managed",
+      "type": "azurerm_public_ip",
+      "name": "server_pip",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "primary-server-pip",
+          "resource_group_name": "gaming-backend-rg",
+          "allocation_method": "Static",
+          "sku": "Standard",
+          "sku_tier": "Regional",
+          "zones": null,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_lb.game_lb",
+      "mode": "managed",
+      "type": "azurerm_lb",
+      "name": "game_lb",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "gaming-lb",
+          "resource_group_name": "gaming-backend-rg",
+          "sku": "Standard",
+          "frontend_ip_configuration": [
+            {
+              "name": "frontend"
+            }
+          ],
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_linux_virtual_machine.primary_server",
+      "mode": "managed",
+      "type": "azurerm_linux_virtual_machine",
+      "name": "primary_server",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "game-primary-server",
+          "resource_group_name": "gaming-backend-rg",
+          "size": "Standard_F16s_v2",
+          "os_disk": [
+            {
+              "caching": "ReadWrite",
+              "storage_account_type": "Premium_LRS"
+            }
+          ],
+          "admin_username": "gameadmin",
+          "network_interface_ids": [],
+          "zone": null,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_linux_virtual_machine.secondary_server",
+      "mode": "managed",
+      "type": "azurerm_linux_virtual_machine",
+      "name": "secondary_server",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "game-secondary-server",
+          "resource_group_name": "gaming-backend-rg",
+          "size": "Standard_F8s_v2",
+          "os_disk": [
+            {
+              "caching": "ReadWrite",
+              "storage_account_type": "Standard_LRS"
+            }
+          ],
+          "admin_username": "gameadmin",
+          "network_interface_ids": [],
+          "zone": null,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_linux_virtual_machine_scale_set.game_fleet",
+      "mode": "managed",
+      "type": "azurerm_linux_virtual_machine_scale_set",
+      "name": "game_fleet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "game-fleet-vmss",
+          "resource_group_name": "gaming-backend-rg",
+          "sku": "Standard_F4s_v2",
+          "instances": 6,
+          "os_disk": [
+            {
+              "caching": "ReadWrite",
+              "storage_account_type": "Standard_LRS"
+            }
+          ],
+          "network_interface": [
+            {
+              "name": "nic",
+              "primary": true,
+              "ip_configuration": [
+                {
+                  "name": "ipconfig",
+                  "primary": true
+                }
+              ]
+            }
+          ],
+          "admin_username": "gameadmin",
+          "upgrade_mode": "Rolling",
+          "single_placement_group": false,
+          "overprovision": true,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_redis_cache.session_cache",
+      "mode": "managed",
+      "type": "azurerm_redis_cache",
+      "name": "session_cache",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "gaming-session-redis",
+          "resource_group_name": "gaming-backend-rg",
+          "sku": [
+            {
+              "name": "Premium",
+              "family": "P",
+              "capacity": 1
+            }
+          ],
+          "minimum_tls_version": "1.2",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_cosmosdb_account.leaderboard",
+      "mode": "managed",
+      "type": "azurerm_cosmosdb_account",
+      "name": "leaderboard",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "gaming-cosmos",
+          "resource_group_name": "gaming-backend-rg",
+          "offer_type": "Standard",
+          "kind": "GlobalDocumentDB",
+          "consistency_policy": [
+            {
+              "consistency_level": "Session"
+            }
+          ],
+          "geo_location": [
+            {
+              "location": "southeastasia",
+              "failover_priority": 0
+            }
+          ],
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_database.game_db",
+      "mode": "managed",
+      "type": "azurerm_cosmosdb_sql_database",
+      "name": "game_db",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "account_name": "gaming-cosmos",
+          "name": "gamedb",
+          "resource_group_name": "gaming-backend-rg",
+          "throughput": 1000,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_eventhub_namespace.telemetry",
+      "mode": "managed",
+      "type": "azurerm_eventhub_namespace",
+      "name": "telemetry",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "gaming-telemetry",
+          "resource_group_name": "gaming-backend-rg",
+          "sku": "Standard",
+          "capacity": 10,
+          "auto_inflate_enabled": false,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_container_registry.acr",
+      "mode": "managed",
+      "type": "azurerm_container_registry",
+      "name": "acr",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "gamingbackendacr",
+          "resource_group_name": "gaming-backend-rg",
+          "sku": "Standard",
+          "admin_enabled": false,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_storage_account.assets",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "assets",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "gamingassetsstorage",
+          "resource_group_name": "gaming-backend-rg",
+          "account_tier": "Standard",
+          "account_replication_type": "LRS",
+          "account_kind": "StorageV2",
+          "min_tls_version": "TLS1_2",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {
+          "primary_access_key": true,
+          "primary_connection_string": true
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.logs",
+      "mode": "managed",
+      "type": "azurerm_log_analytics_workspace",
+      "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "southeastasia",
+          "name": "gaming-logs",
+          "resource_group_name": "gaming-backend-rg",
+          "sku": "PerGB2018",
+          "retention_in_days": 30,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": []
+    }
+  },
+  "timestamp": "2024-04-03T00:00:00Z"
+}

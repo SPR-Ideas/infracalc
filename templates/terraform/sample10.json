@@ -1,0 +1,1112 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "variables": {
+    "location": {
+      "value": "canadacentral"
+    },
+    "rg_name": {
+      "value": "webapp-prod-rg"
+    }
+  },
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-prod-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_virtual_network.vnet",
+          "mode": "managed",
+          "type": "azurerm_virtual_network",
+          "name": "vnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-vnet",
+            "address_space": ["10.10.0.0/16"],
+            "resource_group_name": "webapp-prod-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet.app_subnet",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "app_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "app-subnet",
+            "resource_group_name": "webapp-prod-rg",
+            "virtual_network_name": "webapp-vnet",
+            "address_prefixes": ["10.10.1.0/24"],
+            "delegation": [],
+            "service_endpoints": null,
+            "service_endpoint_policy_ids": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet.db_subnet",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "db_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "db-subnet",
+            "resource_group_name": "webapp-prod-rg",
+            "virtual_network_name": "webapp-vnet",
+            "address_prefixes": ["10.10.2.0/24"],
+            "delegation": [],
+            "service_endpoints": null,
+            "service_endpoint_policy_ids": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet.appgw_subnet",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "appgw_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "appgw-subnet",
+            "resource_group_name": "webapp-prod-rg",
+            "virtual_network_name": "webapp-vnet",
+            "address_prefixes": ["10.10.3.0/24"],
+            "delegation": [],
+            "service_endpoints": null,
+            "service_endpoint_policy_ids": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet.pe_subnet",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "pe_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "pe-subnet",
+            "resource_group_name": "webapp-prod-rg",
+            "virtual_network_name": "webapp-vnet",
+            "address_prefixes": ["10.10.4.0/24"],
+            "delegation": [],
+            "service_endpoints": null,
+            "service_endpoint_policy_ids": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_public_ip.appgw_pip",
+          "mode": "managed",
+          "type": "azurerm_public_ip",
+          "name": "appgw_pip",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "appgw-pip",
+            "resource_group_name": "webapp-prod-rg",
+            "allocation_method": "Static",
+            "sku": "Standard",
+            "sku_tier": "Regional",
+            "zones": null,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_public_ip.api_pip",
+          "mode": "managed",
+          "type": "azurerm_public_ip",
+          "name": "api_pip",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "api-pip",
+            "resource_group_name": "webapp-prod-rg",
+            "allocation_method": "Static",
+            "sku": "Standard",
+            "sku_tier": "Regional",
+            "zones": null,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_service_plan.app_plan",
+          "mode": "managed",
+          "type": "azurerm_service_plan",
+          "name": "app_plan",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-app-plan",
+            "resource_group_name": "webapp-prod-rg",
+            "os_type": "Linux",
+            "sku_name": "P3v3",
+            "worker_count": 1,
+            "per_site_scaling_enabled": false,
+            "premium_plan_auto_scale_enabled": false,
+            "zone_balancing_enabled": null,
+            "app_service_environment_id": null,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_linux_web_app.web",
+          "mode": "managed",
+          "type": "azurerm_linux_web_app",
+          "name": "web",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-frontend",
+            "resource_group_name": "webapp-prod-rg",
+            "https_only": true,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_linux_web_app.api",
+          "mode": "managed",
+          "type": "azurerm_linux_web_app",
+          "name": "api",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-backend-api",
+            "resource_group_name": "webapp-prod-rg",
+            "https_only": true,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_server.sql",
+          "mode": "managed",
+          "type": "azurerm_mssql_server",
+          "name": "sql",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-sql-server",
+            "resource_group_name": "webapp-prod-rg",
+            "version": "12.0",
+            "administrator_login": "sqladmin",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_elasticpool.pool",
+          "mode": "managed",
+          "type": "azurerm_mssql_elasticpool",
+          "name": "pool",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-elastic-pool",
+            "resource_group_name": "webapp-prod-rg",
+            "server_name": "webapp-sql-server",
+            "sku": [
+              {
+                "name": "GP_Gen5",
+                "tier": "GeneralPurpose",
+                "family": "Gen5",
+                "capacity": 4
+              }
+            ],
+            "per_database_settings": [
+              {
+                "min_capacity": 0,
+                "max_capacity": 4
+              }
+            ],
+            "max_size_gb": 50,
+            "zone_redundant": false,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_database.app_db",
+          "mode": "managed",
+          "type": "azurerm_mssql_database",
+          "name": "app_db",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "name": "webapp-app-db",
+            "sku_name": "S4",
+            "elastic_pool_id": null,
+            "transparent_data_encryption_enabled": true,
+            "geo_backup_enabled": false,
+            "create_mode": "Default",
+            "storage_account_type": "Local",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_database.reporting_db",
+          "mode": "managed",
+          "type": "azurerm_mssql_database",
+          "name": "reporting_db",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "name": "webapp-reporting-db",
+            "sku_name": "S2",
+            "elastic_pool_id": null,
+            "transparent_data_encryption_enabled": true,
+            "geo_backup_enabled": false,
+            "create_mode": "Default",
+            "storage_account_type": "Local",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_redis_cache.cache",
+          "mode": "managed",
+          "type": "azurerm_redis_cache",
+          "name": "cache",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-redis",
+            "resource_group_name": "webapp-prod-rg",
+            "sku": [
+              {
+                "name": "Standard",
+                "family": "C",
+                "capacity": 1
+              }
+            ],
+            "minimum_tls_version": "1.2",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_application_gateway.appgw",
+          "mode": "managed",
+          "type": "azurerm_application_gateway",
+          "name": "appgw",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-appgw",
+            "resource_group_name": "webapp-prod-rg",
+            "zones": null,
+            "sku": [
+              {
+                "name": "Standard_v2",
+                "tier": "Standard_v2",
+                "capacity": 2
+              }
+            ],
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_private_endpoint.sql_pe",
+          "mode": "managed",
+          "type": "azurerm_private_endpoint",
+          "name": "sql_pe",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "sql-private-endpoint",
+            "resource_group_name": "webapp-prod-rg",
+            "private_service_connection": [
+              {
+                "name": "sql-connection",
+                "is_manual_connection": false
+              }
+            ],
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_private_endpoint.redis_pe",
+          "mode": "managed",
+          "type": "azurerm_private_endpoint",
+          "name": "redis_pe",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "canadacentral",
+            "name": "redis-private-endpoint",
+            "resource_group_name": "webapp-prod-rg",
+            "private_service_connection": [
+              {
+                "name": "redis-connection",
+                "is_manual_connection": false
+              }
+            ],
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_private_dns_zone.sql_dns",
+          "mode": "managed",
+          "type": "azurerm_private_dns_zone",
+          "name": "sql_dns",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "privatelink.database.windows.net",
+            "resource_group_name": "webapp-prod-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_key_vault.kv",
+          "mode": "managed",
+          "type": "azurerm_key_vault",
+          "name": "kv",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-keyvault",
+            "resource_group_name": "webapp-prod-rg",
+            "sku_name": "standard",
+            "tenant_id": "00000000-0000-0000-0000-000000000000",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_application_insights.appinsights",
+          "mode": "managed",
+          "type": "azurerm_application_insights",
+          "name": "appinsights",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "application_type": "web",
+            "location": "canadacentral",
+            "name": "webapp-appinsights",
+            "resource_group_name": "webapp-prod-rg",
+            "daily_data_cap_in_gb": 100,
+            "retention_in_days": 90,
+            "sampling_percentage": 100,
+            "workspace_id": null,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_storage_account.app_storage",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "app_storage",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 4,
+          "values": {
+            "location": "canadacentral",
+            "name": "webappprodstorageacc",
+            "resource_group_name": "webapp-prod-rg",
+            "account_tier": "Standard",
+            "account_replication_type": "LRS",
+            "account_kind": "StorageV2",
+            "min_tls_version": "TLS1_2",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "primary_access_key": true,
+            "primary_connection_string": true
+          }
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.logs",
+          "mode": "managed",
+          "type": "azurerm_log_analytics_workspace",
+          "name": "logs",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 3,
+          "values": {
+            "location": "canadacentral",
+            "name": "webapp-logs",
+            "resource_group_name": "webapp-prod-rg",
+            "sku": "PerGB2018",
+            "retention_in_days": 30,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-prod-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.vnet",
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "vnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-vnet",
+          "address_space": ["10.10.0.0/16"],
+          "resource_group_name": "webapp-prod-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet.app_subnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "app_subnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "app-subnet",
+          "resource_group_name": "webapp-prod-rg",
+          "virtual_network_name": "webapp-vnet",
+          "address_prefixes": ["10.10.1.0/24"],
+          "delegation": [],
+          "service_endpoints": null,
+          "service_endpoint_policy_ids": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet.db_subnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "db_subnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "db-subnet",
+          "resource_group_name": "webapp-prod-rg",
+          "virtual_network_name": "webapp-vnet",
+          "address_prefixes": ["10.10.2.0/24"],
+          "delegation": [],
+          "service_endpoints": null,
+          "service_endpoint_policy_ids": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet.appgw_subnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "appgw_subnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "appgw-subnet",
+          "resource_group_name": "webapp-prod-rg",
+          "virtual_network_name": "webapp-vnet",
+          "address_prefixes": ["10.10.3.0/24"],
+          "delegation": [],
+          "service_endpoints": null,
+          "service_endpoint_policy_ids": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet.pe_subnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "pe_subnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "pe-subnet",
+          "resource_group_name": "webapp-prod-rg",
+          "virtual_network_name": "webapp-vnet",
+          "address_prefixes": ["10.10.4.0/24"],
+          "delegation": [],
+          "service_endpoints": null,
+          "service_endpoint_policy_ids": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_public_ip.appgw_pip",
+      "mode": "managed",
+      "type": "azurerm_public_ip",
+      "name": "appgw_pip",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "appgw-pip",
+          "resource_group_name": "webapp-prod-rg",
+          "allocation_method": "Static",
+          "sku": "Standard",
+          "sku_tier": "Regional",
+          "zones": null,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_public_ip.api_pip",
+      "mode": "managed",
+      "type": "azurerm_public_ip",
+      "name": "api_pip",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "api-pip",
+          "resource_group_name": "webapp-prod-rg",
+          "allocation_method": "Static",
+          "sku": "Standard",
+          "sku_tier": "Regional",
+          "zones": null,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_service_plan.app_plan",
+      "mode": "managed",
+      "type": "azurerm_service_plan",
+      "name": "app_plan",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-app-plan",
+          "resource_group_name": "webapp-prod-rg",
+          "os_type": "Linux",
+          "sku_name": "P3v3",
+          "worker_count": 1,
+          "per_site_scaling_enabled": false,
+          "premium_plan_auto_scale_enabled": false,
+          "zone_balancing_enabled": null,
+          "app_service_environment_id": null,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_linux_web_app.web",
+      "mode": "managed",
+      "type": "azurerm_linux_web_app",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-frontend",
+          "resource_group_name": "webapp-prod-rg",
+          "https_only": true,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_linux_web_app.api",
+      "mode": "managed",
+      "type": "azurerm_linux_web_app",
+      "name": "api",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-backend-api",
+          "resource_group_name": "webapp-prod-rg",
+          "https_only": true,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_mssql_server.sql",
+      "mode": "managed",
+      "type": "azurerm_mssql_server",
+      "name": "sql",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-sql-server",
+          "resource_group_name": "webapp-prod-rg",
+          "version": "12.0",
+          "administrator_login": "sqladmin",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_mssql_elasticpool.pool",
+      "mode": "managed",
+      "type": "azurerm_mssql_elasticpool",
+      "name": "pool",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-elastic-pool",
+          "resource_group_name": "webapp-prod-rg",
+          "server_name": "webapp-sql-server",
+          "sku": [
+            {
+              "name": "GP_Gen5",
+              "tier": "GeneralPurpose",
+              "family": "Gen5",
+              "capacity": 4
+            }
+          ],
+          "per_database_settings": [
+            {
+              "min_capacity": 0,
+              "max_capacity": 4
+            }
+          ],
+          "max_size_gb": 50,
+          "zone_redundant": false,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_mssql_database.app_db",
+      "mode": "managed",
+      "type": "azurerm_mssql_database",
+      "name": "app_db",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "webapp-app-db",
+          "sku_name": "S4",
+          "elastic_pool_id": null,
+          "transparent_data_encryption_enabled": true,
+          "geo_backup_enabled": false,
+          "create_mode": "Default",
+          "storage_account_type": "Local",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_mssql_database.reporting_db",
+      "mode": "managed",
+      "type": "azurerm_mssql_database",
+      "name": "reporting_db",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "webapp-reporting-db",
+          "sku_name": "S2",
+          "elastic_pool_id": null,
+          "transparent_data_encryption_enabled": true,
+          "geo_backup_enabled": false,
+          "create_mode": "Default",
+          "storage_account_type": "Local",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_redis_cache.cache",
+      "mode": "managed",
+      "type": "azurerm_redis_cache",
+      "name": "cache",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-redis",
+          "resource_group_name": "webapp-prod-rg",
+          "sku": [
+            {
+              "name": "Standard",
+              "family": "C",
+              "capacity": 1
+            }
+          ],
+          "minimum_tls_version": "1.2",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_application_gateway.appgw",
+      "mode": "managed",
+      "type": "azurerm_application_gateway",
+      "name": "appgw",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-appgw",
+          "resource_group_name": "webapp-prod-rg",
+          "zones": null,
+          "sku": [
+            {
+              "name": "Standard_v2",
+              "tier": "Standard_v2",
+              "capacity": 2
+            }
+          ],
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_private_endpoint.sql_pe",
+      "mode": "managed",
+      "type": "azurerm_private_endpoint",
+      "name": "sql_pe",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "sql-private-endpoint",
+          "resource_group_name": "webapp-prod-rg",
+          "private_service_connection": [
+            {
+              "name": "sql-connection",
+              "is_manual_connection": false
+            }
+          ],
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_private_endpoint.redis_pe",
+      "mode": "managed",
+      "type": "azurerm_private_endpoint",
+      "name": "redis_pe",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "redis-private-endpoint",
+          "resource_group_name": "webapp-prod-rg",
+          "private_service_connection": [
+            {
+              "name": "redis-connection",
+              "is_manual_connection": false
+            }
+          ],
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_private_dns_zone.sql_dns",
+      "mode": "managed",
+      "type": "azurerm_private_dns_zone",
+      "name": "sql_dns",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "privatelink.database.windows.net",
+          "resource_group_name": "webapp-prod-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_key_vault.kv",
+      "mode": "managed",
+      "type": "azurerm_key_vault",
+      "name": "kv",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-keyvault",
+          "resource_group_name": "webapp-prod-rg",
+          "sku_name": "standard",
+          "tenant_id": "00000000-0000-0000-0000-000000000000",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_application_insights.appinsights",
+      "mode": "managed",
+      "type": "azurerm_application_insights",
+      "name": "appinsights",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "application_type": "web",
+          "location": "canadacentral",
+          "name": "webapp-appinsights",
+          "resource_group_name": "webapp-prod-rg",
+          "daily_data_cap_in_gb": 100,
+          "retention_in_days": 90,
+          "sampling_percentage": 100,
+          "workspace_id": null,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_storage_account.app_storage",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "app_storage",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webappprodstorageacc",
+          "resource_group_name": "webapp-prod-rg",
+          "account_tier": "Standard",
+          "account_replication_type": "LRS",
+          "account_kind": "StorageV2",
+          "min_tls_version": "TLS1_2",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {
+          "primary_access_key": true,
+          "primary_connection_string": true
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.logs",
+      "mode": "managed",
+      "type": "azurerm_log_analytics_workspace",
+      "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "canadacentral",
+          "name": "webapp-logs",
+          "resource_group_name": "webapp-prod-rg",
+          "sku": "PerGB2018",
+          "retention_in_days": 30,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": []
+    }
+  },
+  "timestamp": "2024-04-03T00:00:00Z"
+}

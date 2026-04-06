@@ -1,0 +1,138 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location":       { "type": "string", "defaultValue": "eastus" },
+    "environment":    { "type": "string", "defaultValue": "prod" },
+    "appServiceSku":  { "type": "string", "defaultValue": "P2v3" },
+    "appInstances":   { "type": "int",    "defaultValue": 3 },
+    "sqlSku":         { "type": "string", "defaultValue": "S3" },
+    "redisSku":       { "type": "string", "defaultValue": "Standard" },
+    "redisCapacity":  { "type": "int",    "defaultValue": 1 }
+  },
+  "variables": {
+    "prefix": "[concat('webapp-', parameters('environment'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Web/serverfarms",
+      "apiVersion": "2022-09-01",
+      "name": "[concat(variables('prefix'), '-asp')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "[parameters('appServiceSku')]",
+        "tier": "PremiumV3",
+        "capacity": "[parameters('appInstances')]"
+      }
+    },
+    {
+      "type": "Microsoft.Web/sites",
+      "apiVersion": "2022-09-01",
+      "name": "[concat(variables('prefix'), '-api')]",
+      "location": "[parameters('location')]",
+      "properties": { "serverFarmId": "[concat(variables('prefix'), '-asp')]" }
+    },
+    {
+      "type": "Microsoft.Web/sites",
+      "apiVersion": "2022-09-01",
+      "name": "[concat(variables('prefix'), '-frontend')]",
+      "location": "[parameters('location')]",
+      "properties": { "serverFarmId": "[concat(variables('prefix'), '-asp')]" }
+    },
+    {
+      "type": "Microsoft.Sql/servers/databases",
+      "apiVersion": "2023-02-01-preview",
+      "name": "[concat(variables('prefix'), '-sqlsrv/', variables('prefix'), '-db')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "[parameters('sqlSku')]",
+        "tier": "Standard"
+      }
+    },
+    {
+      "type": "Microsoft.Cache/Redis",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-redis')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "sku": {
+          "name": "[parameters('redisSku')]",
+          "family": "C",
+          "capacity": "[parameters('redisCapacity')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[concat('stg', parameters('environment'), 'assets')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard_LRS" },
+      "kind": "StorageV2"
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[concat('stg', parameters('environment'), 'logs')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard_GRS" },
+      "kind": "StorageV2"
+    },
+    {
+      "type": "Microsoft.Network/loadBalancers",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-lb')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard" },
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-pip')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard" },
+      "properties": { "publicIPAllocationMethod": "Static" }
+    },
+    {
+      "type": "Microsoft.Network/applicationGateways",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-agw')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "sku": { "name": "WAF_v2", "tier": "WAF_v2", "capacity": 2 }
+      }
+    },
+    {
+      "type": "Microsoft.KeyVault/vaults",
+      "apiVersion": "2023-02-01",
+      "name": "[concat(variables('prefix'), '-kv')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "sku": { "family": "A", "name": "standard" },
+        "tenantId": "placeholder"
+      }
+    },
+    {
+      "type": "Microsoft.Cdn/profiles",
+      "apiVersion": "2023-05-01",
+      "name": "[concat(variables('prefix'), '-cdn')]",
+      "location": "global",
+      "sku": { "name": "Standard_Microsoft" }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-vnet')]",
+      "location": "[parameters('location')]",
+      "properties": { "addressSpace": { "addressPrefixes": ["10.1.0.0/16"] } }
+    },
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-nsg')]",
+      "location": "[parameters('location')]",
+      "properties": {}
+    }
+  ]
+}

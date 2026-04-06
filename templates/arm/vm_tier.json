@@ -1,0 +1,178 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location":     { "type": "string", "defaultValue": "westus2" },
+    "environment":  { "type": "string", "defaultValue": "staging" },
+    "webVmSize":    { "type": "string", "defaultValue": "Standard_D2s_v3" },
+    "appVmSize":    { "type": "string", "defaultValue": "Standard_D4s_v3" },
+    "dbVmSize":     { "type": "string", "defaultValue": "Standard_E8s_v3" },
+    "jumpboxSize":  { "type": "string", "defaultValue": "Standard_B2s" }
+  },
+  "variables": {
+    "prefix": "[concat('vm-', parameters('environment'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-web-1')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "hardwareProfile": { "vmSize": "[parameters('webVmSize')]" },
+        "storageProfile": {
+          "osDisk": { "osType": "Linux", "managedDisk": { "storageAccountType": "Premium_LRS" }, "diskSizeGB": 64 }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-web-2')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "hardwareProfile": { "vmSize": "[parameters('webVmSize')]" },
+        "storageProfile": {
+          "osDisk": { "osType": "Linux", "managedDisk": { "storageAccountType": "Premium_LRS" }, "diskSizeGB": 64 }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-app-1')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "hardwareProfile": { "vmSize": "[parameters('appVmSize')]" },
+        "storageProfile": {
+          "osDisk": { "osType": "Linux", "managedDisk": { "storageAccountType": "Premium_LRS" }, "diskSizeGB": 128 }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-app-2')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "hardwareProfile": { "vmSize": "[parameters('appVmSize')]" },
+        "storageProfile": {
+          "osDisk": { "osType": "Linux", "managedDisk": { "storageAccountType": "Premium_LRS" }, "diskSizeGB": 128 }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-db-primary')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "hardwareProfile": { "vmSize": "[parameters('dbVmSize')]" },
+        "storageProfile": {
+          "osDisk": { "osType": "Linux", "managedDisk": { "storageAccountType": "Premium_LRS" }, "diskSizeGB": 256 }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-db-replica')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "hardwareProfile": { "vmSize": "[parameters('dbVmSize')]" },
+        "storageProfile": {
+          "osDisk": { "osType": "Linux", "managedDisk": { "storageAccountType": "Premium_LRS" }, "diskSizeGB": 256 }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-jumpbox')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "hardwareProfile": { "vmSize": "[parameters('jumpboxSize')]" },
+        "storageProfile": {
+          "osDisk": { "osType": "Linux", "managedDisk": { "storageAccountType": "Standard_LRS" }, "diskSizeGB": 32 }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Compute/disks",
+      "apiVersion": "2023-04-02",
+      "name": "[concat(variables('prefix'), '-db-data')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Premium_LRS" },
+      "properties": { "diskSizeGB": 2048, "creationData": { "createOption": "Empty" } }
+    },
+    {
+      "type": "Microsoft.Compute/disks",
+      "apiVersion": "2023-04-02",
+      "name": "[concat(variables('prefix'), '-db-log')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Premium_LRS" },
+      "properties": { "diskSizeGB": 512, "creationData": { "createOption": "Empty" } }
+    },
+    {
+      "type": "Microsoft.Network/loadBalancers",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-lb-web')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard" },
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Network/loadBalancers",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-lb-app')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard" },
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-pip-web')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard" },
+      "properties": { "publicIPAllocationMethod": "Static" }
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-pip-jumpbox')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Basic" },
+      "properties": { "publicIPAllocationMethod": "Static" }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[concat('stg', parameters('environment'), 'diag')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard_LRS" },
+      "kind": "StorageV2"
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-vnet')]",
+      "location": "[parameters('location')]",
+      "properties": { "addressSpace": { "addressPrefixes": ["10.4.0.0/16"] } }
+    },
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-nsg-web')]",
+      "location": "[parameters('location')]",
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-nsg-db')]",
+      "location": "[parameters('location')]",
+      "properties": {}
+    }
+  ]
+}

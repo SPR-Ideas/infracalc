@@ -1,0 +1,114 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location":       { "type": "string", "defaultValue": "eastus" },
+    "environment":    { "type": "string", "defaultValue": "prod" },
+    "sparkNodeSize":  { "type": "string", "defaultValue": "Standard_E8s_v3" },
+    "sparkNodeCount": { "type": "int",    "defaultValue": 4 },
+    "sqldwSku":       { "type": "string", "defaultValue": "DW300c" },
+    "cosmosRu":       { "type": "int",    "defaultValue": 4000 },
+    "ehThroughput":   { "type": "int",    "defaultValue": 10 }
+  },
+  "variables": {
+    "prefix": "[concat('data-', parameters('environment'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Compute/virtualMachineScaleSets",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-spark-vmss')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "[parameters('sparkNodeSize')]",
+        "capacity": "[parameters('sparkNodeCount')]"
+      },
+      "properties": {
+        "virtualMachineProfile": {
+          "hardwareProfile": { "vmSize": "[parameters('sparkNodeSize')]" },
+          "storageProfile": {
+            "osDisk": { "osType": "Linux", "managedDisk": { "storageAccountType": "Premium_LRS" } }
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Compute/disks",
+      "apiVersion": "2023-04-02",
+      "name": "[concat(variables('prefix'), '-spark-disk-1')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Premium_LRS" },
+      "properties": { "diskSizeGB": 1024, "creationData": { "createOption": "Empty" } }
+    },
+    {
+      "type": "Microsoft.Compute/disks",
+      "apiVersion": "2023-04-02",
+      "name": "[concat(variables('prefix'), '-spark-disk-2')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "StandardSSD_LRS" },
+      "properties": { "diskSizeGB": 2048, "creationData": { "createOption": "Empty" } }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts",
+      "apiVersion": "2023-04-15",
+      "name": "[concat(variables('prefix'), '-cosmos')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "databaseAccountOfferType": "Standard",
+        "locations": [{ "locationName": "[parameters('location')]" }]
+      }
+    },
+    {
+      "type": "Microsoft.EventHub/namespaces",
+      "apiVersion": "2022-10-01-preview",
+      "name": "[concat(variables('prefix'), '-eventhub')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Standard",
+        "tier": "Standard",
+        "capacity": "[parameters('ehThroughput')]"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[concat('stg', parameters('environment'), 'datalake')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard_LRS" },
+      "kind": "StorageV2"
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[concat('stg', parameters('environment'), 'archive')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard_GRS" },
+      "kind": "StorageV2"
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[concat('stg', parameters('environment'), 'staging')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Premium_LRS" },
+      "kind": "StorageV2"
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-vnet')]",
+      "location": "[parameters('location')]",
+      "properties": { "addressSpace": { "addressPrefixes": ["10.3.0.0/16"] } }
+    },
+    {
+      "type": "Microsoft.KeyVault/vaults",
+      "apiVersion": "2023-02-01",
+      "name": "[concat(variables('prefix'), '-kv')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "sku": { "family": "A", "name": "premium" },
+        "tenantId": "placeholder"
+      }
+    }
+  ]
+}

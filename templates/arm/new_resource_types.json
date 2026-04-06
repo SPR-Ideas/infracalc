@@ -1,0 +1,110 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location":    { "type": "string", "defaultValue": "eastus" },
+    "environment": { "type": "string", "defaultValue": "prod" }
+  },
+  "variables": {
+    "prefix": "[concat('newres-', parameters('environment'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Insights/components",
+      "apiVersion": "2020-02-02",
+      "name": "[concat(variables('prefix'), '-ai')]",
+      "location": "[parameters('location')]",
+      "kind": "web",
+      "properties": {
+        "Application_Type": "web",
+        "RetentionInDays": 90
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service",
+      "apiVersion": "2023-03-01-preview",
+      "name": "[concat(variables('prefix'), '-apim-dev')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Developer", "capacity": 1 },
+      "properties": { "publisherEmail": "admin@example.com", "publisherName": "Example" }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service",
+      "apiVersion": "2023-03-01-preview",
+      "name": "[concat(variables('prefix'), '-apim-std')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard", "capacity": 1 },
+      "properties": { "publisherEmail": "admin@example.com", "publisherName": "Example" }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service",
+      "apiVersion": "2023-03-01-preview",
+      "name": "[concat(variables('prefix'), '-apim-consumption')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Consumption", "capacity": 0 },
+      "properties": { "publisherEmail": "admin@example.com", "publisherName": "Example" }
+    },
+    {
+      "type": "Microsoft.Logic/workflows",
+      "apiVersion": "2019-05-01",
+      "name": "[concat(variables('prefix'), '-logic-consumption')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "state": "Enabled",
+        "definition": {}
+      }
+    },
+    {
+      "type": "Microsoft.Logic/workflows",
+      "apiVersion": "2019-05-01",
+      "name": "[concat(variables('prefix'), '-logic-standard')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "WS2" },
+      "properties": { "state": "Enabled" }
+    },
+    {
+      "type": "Microsoft.SignalRService/SignalR",
+      "apiVersion": "2023-02-01",
+      "name": "[concat(variables('prefix'), '-signalr-std')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard_S1", "capacity": 2 }
+    },
+    {
+      "type": "Microsoft.SignalRService/SignalR",
+      "apiVersion": "2023-02-01",
+      "name": "[concat(variables('prefix'), '-signalr-premium')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Premium_P1", "capacity": 1 }
+    },
+    {
+      "type": "Microsoft.Batch/batchAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[concat(variables('prefix'), '-batch')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "poolAllocationMode": "BatchService"
+      }
+    },
+    {
+      "type": "Microsoft.AppConfiguration/configurationStores",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-appconfig-free')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "free" }
+    },
+    {
+      "type": "Microsoft.AppConfiguration/configurationStores",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-appconfig-std')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard" }
+    },
+    {
+      "type": "Microsoft.AppConfiguration/configurationStores",
+      "apiVersion": "2023-03-01",
+      "name": "[concat(variables('prefix'), '-appconfig-premium')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Premium" }
+    }
+  ]
+}

@@ -1,0 +1,661 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "variables": {
+    "location": {
+      "value": "centralus"
+    },
+    "rg_name": {
+      "value": "serverless-platform-rg"
+    }
+  },
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "centralus",
+            "name": "serverless-platform-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_storage_account.func_storage",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "func_storage",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 4,
+          "values": {
+            "account_kind": "StorageV2",
+            "account_replication_type": "LRS",
+            "account_tier": "Standard",
+            "location": "centralus",
+            "name": "funcplatformstorage",
+            "resource_group_name": "serverless-platform-rg",
+            "min_tls_version": "TLS1_2",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "primary_access_key": true,
+            "primary_connection_string": true
+          }
+        },
+        {
+          "address": "azurerm_service_plan.consumption_plan",
+          "mode": "managed",
+          "type": "azurerm_service_plan",
+          "name": "consumption_plan",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "location": "centralus",
+            "name": "func-consumption-plan",
+            "os_type": "Linux",
+            "sku_name": "Y1",
+            "resource_group_name": "serverless-platform-rg",
+            "worker_count": null,
+            "tags": null,
+            "timeouts": null,
+            "per_site_scaling_enabled": false,
+            "premium_plan_auto_scale_enabled": false,
+            "zone_balancing_enabled": null,
+            "app_service_environment_id": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_linux_function_app.func_consumption",
+          "mode": "managed",
+          "type": "azurerm_linux_function_app",
+          "name": "func_consumption",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "centralus",
+            "name": "func-consumption-app",
+            "resource_group_name": "serverless-platform-rg",
+            "tags": null,
+            "timeouts": null,
+            "https_only": false
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_service_plan.premium_plan",
+          "mode": "managed",
+          "type": "azurerm_service_plan",
+          "name": "premium_plan",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "location": "centralus",
+            "name": "func-premium-plan",
+            "os_type": "Linux",
+            "sku_name": "EP1",
+            "resource_group_name": "serverless-platform-rg",
+            "worker_count": 1,
+            "tags": null,
+            "timeouts": null,
+            "per_site_scaling_enabled": false,
+            "premium_plan_auto_scale_enabled": false,
+            "zone_balancing_enabled": null,
+            "app_service_environment_id": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_linux_function_app.func_premium",
+          "mode": "managed",
+          "type": "azurerm_linux_function_app",
+          "name": "func_premium",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "centralus",
+            "name": "func-premium-app",
+            "resource_group_name": "serverless-platform-rg",
+            "tags": null,
+            "timeouts": null,
+            "https_only": false
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_api_management.apim",
+          "mode": "managed",
+          "type": "azurerm_api_management",
+          "name": "apim",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "centralus",
+            "name": "serverless-apim",
+            "publisher_name": "Example Corp",
+            "publisher_email": "admin@example.com",
+            "resource_group_name": "serverless-platform-rg",
+            "sku_name": "Standard_2",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_cosmosdb_account.cosmos",
+          "mode": "managed",
+          "type": "azurerm_cosmosdb_account",
+          "name": "cosmos",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "centralus",
+            "name": "serverless-cosmos",
+            "offer_type": "Standard",
+            "kind": "GlobalDocumentDB",
+            "resource_group_name": "serverless-platform-rg",
+            "tags": null,
+            "timeouts": null,
+            "consistency_policy": [
+              {
+                "consistency_level": "Session"
+              }
+            ],
+            "geo_location": [
+              {
+                "location": "centralus",
+                "failover_priority": 0
+              }
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_cosmosdb_sql_database.cosmos_db",
+          "mode": "managed",
+          "type": "azurerm_cosmosdb_sql_database",
+          "name": "cosmos_db",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "account_name": "serverless-cosmos",
+            "name": "appdb",
+            "resource_group_name": "serverless-platform-rg",
+            "throughput": 400,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_servicebus_namespace.sb_premium",
+          "mode": "managed",
+          "type": "azurerm_servicebus_namespace",
+          "name": "sb_premium",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "location": "centralus",
+            "name": "serverless-sb-premium",
+            "sku": "Premium",
+            "capacity": 1,
+            "resource_group_name": "serverless-platform-rg",
+            "tags": null,
+            "timeouts": null,
+            "local_auth_enabled": true,
+            "minimum_tls_version": "1.2",
+            "premium_messaging_partitions": 1,
+            "public_network_access_enabled": true
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_eventgrid_topic.topic",
+          "mode": "managed",
+          "type": "azurerm_eventgrid_topic",
+          "name": "topic",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "centralus",
+            "name": "serverless-event-topic",
+            "resource_group_name": "serverless-platform-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_application_insights.appinsights",
+          "mode": "managed",
+          "type": "azurerm_application_insights",
+          "name": "appinsights",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "application_type": "web",
+            "location": "centralus",
+            "name": "serverless-appinsights",
+            "resource_group_name": "serverless-platform-rg",
+            "tags": null,
+            "timeouts": null,
+            "daily_data_cap_in_gb": 100,
+            "retention_in_days": 90,
+            "sampling_percentage": 100,
+            "workspace_id": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.logs",
+          "mode": "managed",
+          "type": "azurerm_log_analytics_workspace",
+          "name": "logs",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 3,
+          "values": {
+            "location": "centralus",
+            "name": "serverless-logs",
+            "sku": "PerGB2018",
+            "resource_group_name": "serverless-platform-rg",
+            "retention_in_days": 30,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "centralus",
+          "name": "serverless-platform-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_storage_account.func_storage",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "func_storage",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "account_kind": "StorageV2",
+          "account_replication_type": "LRS",
+          "account_tier": "Standard",
+          "location": "centralus",
+          "name": "funcplatformstorage",
+          "resource_group_name": "serverless-platform-rg",
+          "min_tls_version": "TLS1_2",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "primary_access_key": true,
+          "primary_connection_string": true
+        }
+      }
+    },
+    {
+      "address": "azurerm_service_plan.consumption_plan",
+      "mode": "managed",
+      "type": "azurerm_service_plan",
+      "name": "consumption_plan",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "centralus",
+          "name": "func-consumption-plan",
+          "os_type": "Linux",
+          "sku_name": "Y1",
+          "resource_group_name": "serverless-platform-rg",
+          "worker_count": null,
+          "tags": null,
+          "timeouts": null,
+          "per_site_scaling_enabled": false,
+          "premium_plan_auto_scale_enabled": false,
+          "zone_balancing_enabled": null,
+          "app_service_environment_id": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_linux_function_app.func_consumption",
+      "mode": "managed",
+      "type": "azurerm_linux_function_app",
+      "name": "func_consumption",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "centralus",
+          "name": "func-consumption-app",
+          "resource_group_name": "serverless-platform-rg",
+          "tags": null,
+          "timeouts": null,
+          "https_only": false
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_service_plan.premium_plan",
+      "mode": "managed",
+      "type": "azurerm_service_plan",
+      "name": "premium_plan",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "centralus",
+          "name": "func-premium-plan",
+          "os_type": "Linux",
+          "sku_name": "EP1",
+          "resource_group_name": "serverless-platform-rg",
+          "worker_count": 1,
+          "tags": null,
+          "timeouts": null,
+          "per_site_scaling_enabled": false,
+          "premium_plan_auto_scale_enabled": false,
+          "zone_balancing_enabled": null,
+          "app_service_environment_id": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_linux_function_app.func_premium",
+      "mode": "managed",
+      "type": "azurerm_linux_function_app",
+      "name": "func_premium",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "centralus",
+          "name": "func-premium-app",
+          "resource_group_name": "serverless-platform-rg",
+          "tags": null,
+          "timeouts": null,
+          "https_only": false
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_api_management.apim",
+      "mode": "managed",
+      "type": "azurerm_api_management",
+      "name": "apim",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "centralus",
+          "name": "serverless-apim",
+          "publisher_name": "Example Corp",
+          "publisher_email": "admin@example.com",
+          "resource_group_name": "serverless-platform-rg",
+          "sku_name": "Standard_2",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_cosmosdb_account.cosmos",
+      "mode": "managed",
+      "type": "azurerm_cosmosdb_account",
+      "name": "cosmos",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "centralus",
+          "name": "serverless-cosmos",
+          "offer_type": "Standard",
+          "kind": "GlobalDocumentDB",
+          "resource_group_name": "serverless-platform-rg",
+          "tags": null,
+          "timeouts": null,
+          "consistency_policy": [
+            {
+              "consistency_level": "Session"
+            }
+          ],
+          "geo_location": [
+            {
+              "location": "centralus",
+              "failover_priority": 0
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_cosmosdb_sql_database.cosmos_db",
+      "mode": "managed",
+      "type": "azurerm_cosmosdb_sql_database",
+      "name": "cosmos_db",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "account_name": "serverless-cosmos",
+          "name": "appdb",
+          "resource_group_name": "serverless-platform-rg",
+          "throughput": 400,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_servicebus_namespace.sb_premium",
+      "mode": "managed",
+      "type": "azurerm_servicebus_namespace",
+      "name": "sb_premium",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "centralus",
+          "name": "serverless-sb-premium",
+          "sku": "Premium",
+          "capacity": 1,
+          "resource_group_name": "serverless-platform-rg",
+          "tags": null,
+          "timeouts": null,
+          "local_auth_enabled": true,
+          "minimum_tls_version": "1.2",
+          "premium_messaging_partitions": 1,
+          "public_network_access_enabled": true
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_eventgrid_topic.topic",
+      "mode": "managed",
+      "type": "azurerm_eventgrid_topic",
+      "name": "topic",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "centralus",
+          "name": "serverless-event-topic",
+          "resource_group_name": "serverless-platform-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_application_insights.appinsights",
+      "mode": "managed",
+      "type": "azurerm_application_insights",
+      "name": "appinsights",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "application_type": "web",
+          "location": "centralus",
+          "name": "serverless-appinsights",
+          "resource_group_name": "serverless-platform-rg",
+          "tags": null,
+          "timeouts": null,
+          "daily_data_cap_in_gb": 100,
+          "retention_in_days": 90,
+          "sampling_percentage": 100,
+          "workspace_id": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.logs",
+      "mode": "managed",
+      "type": "azurerm_log_analytics_workspace",
+      "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "centralus",
+          "name": "serverless-logs",
+          "sku": "PerGB2018",
+          "resource_group_name": "serverless-platform-rg",
+          "retention_in_days": 30,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": []
+    }
+  },
+  "timestamp": "2024-04-03T00:00:00Z"
+}

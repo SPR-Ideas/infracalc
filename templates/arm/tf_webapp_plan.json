@@ -1,0 +1,177 @@
+{
+  "terraform_version": "1.7.0",
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "rg-webapp" }
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.vnet",
+      "type": "azurerm_virtual_network",
+      "name": "vnet",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "vnet-webapp", "address_space": ["10.0.0.0/16"] }
+      }
+    },
+    {
+      "address": "azurerm_subnet.app",
+      "type": "azurerm_subnet",
+      "name": "app",
+      "change": {
+        "actions": ["create"],
+        "after": { "name": "subnet-app", "address_prefixes": ["10.0.1.0/24"] }
+      }
+    },
+    {
+      "address": "azurerm_subnet.db",
+      "type": "azurerm_subnet",
+      "name": "db",
+      "change": {
+        "actions": ["create"],
+        "after": { "name": "subnet-db", "address_prefixes": ["10.0.2.0/24"] }
+      }
+    },
+    {
+      "address": "azurerm_subnet.web",
+      "type": "azurerm_subnet",
+      "name": "web",
+      "change": {
+        "actions": ["create"],
+        "after": { "name": "subnet-web", "address_prefixes": ["10.0.3.0/24"] }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.web_nsg",
+      "type": "azurerm_network_security_group",
+      "name": "web_nsg",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "nsg-web" }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.app_nsg",
+      "type": "azurerm_network_security_group",
+      "name": "app_nsg",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "nsg-app" }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.db_nsg",
+      "type": "azurerm_network_security_group",
+      "name": "db_nsg",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "nsg-db" }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.web_assoc",
+      "type": "azurerm_subnet_network_security_group_association",
+      "name": "web_assoc",
+      "change": {
+        "actions": ["create"],
+        "after": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.app_assoc",
+      "type": "azurerm_subnet_network_security_group_association",
+      "name": "app_assoc",
+      "change": {
+        "actions": ["create"],
+        "after": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.db_assoc",
+      "type": "azurerm_subnet_network_security_group_association",
+      "name": "db_assoc",
+      "change": {
+        "actions": ["create"],
+        "after": {}
+      }
+    },
+    {
+      "address": "azurerm_service_plan.plan",
+      "type": "azurerm_service_plan",
+      "name": "plan",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "plan-webapp", "sku_name": "P1v2", "worker_count": 1 }
+      }
+    },
+    {
+      "address": "azurerm_linux_web_app.api",
+      "type": "azurerm_linux_web_app",
+      "name": "api",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "app-api" }
+      }
+    },
+    {
+      "address": "azurerm_linux_web_app.web",
+      "type": "azurerm_linux_web_app",
+      "name": "web",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "app-web" }
+      }
+    },
+    {
+      "address": "azurerm_app_service_virtual_network_swift_connection.api_vnet",
+      "type": "azurerm_app_service_virtual_network_swift_connection",
+      "name": "api_vnet",
+      "change": {
+        "actions": ["create"],
+        "after": {}
+      }
+    },
+    {
+      "address": "azurerm_mssql_server.sql",
+      "type": "azurerm_mssql_server",
+      "name": "sql",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "sql-webapp-server" }
+      }
+    },
+    {
+      "address": "azurerm_mssql_database.db",
+      "type": "azurerm_mssql_database",
+      "name": "db",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "sqldb-webapp", "sku_name": "S3", "edition": "Standard" }
+      }
+    },
+    {
+      "address": "azurerm_private_endpoint.sql_pe",
+      "type": "azurerm_private_endpoint",
+      "name": "sql_pe",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "pe-sql" }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.kv",
+      "type": "azurerm_key_vault",
+      "name": "kv",
+      "change": {
+        "actions": ["create"],
+        "after": { "location": "eastus", "name": "kv-webapp", "sku_name": "standard" }
+      }
+    }
+  ]
+}

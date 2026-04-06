@@ -1,0 +1,715 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "variables": {
+    "location": {
+      "value": "westus2"
+    },
+    "rg_name": {
+      "value": "media-processing-rg"
+    }
+  },
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus2",
+            "name": "media-processing-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_virtual_network.vnet",
+          "mode": "managed",
+          "type": "azurerm_virtual_network",
+          "name": "vnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus2",
+            "name": "media-vnet",
+            "address_space": ["10.7.0.0/16"],
+            "resource_group_name": "media-processing-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet.vmss_subnet",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "vmss_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "vmss-subnet",
+            "resource_group_name": "media-processing-rg",
+            "virtual_network_name": "media-vnet",
+            "address_prefixes": ["10.7.1.0/24"],
+            "delegation": [],
+            "service_endpoints": null,
+            "service_endpoint_policy_ids": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet.storage_subnet",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "storage_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "storage-subnet",
+            "resource_group_name": "media-processing-rg",
+            "virtual_network_name": "media-vnet",
+            "address_prefixes": ["10.7.2.0/24"],
+            "delegation": [],
+            "service_endpoints": null,
+            "service_endpoint_policy_ids": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_network_security_group.vmss_nsg",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "vmss_nsg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus2",
+            "name": "vmss-nsg",
+            "resource_group_name": "media-processing-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_linux_virtual_machine_scale_set.encoder",
+          "mode": "managed",
+          "type": "azurerm_linux_virtual_machine_scale_set",
+          "name": "encoder",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus2",
+            "name": "media-encoder-vmss",
+            "resource_group_name": "media-processing-rg",
+            "sku": "Standard_D8s_v3",
+            "instances": 4,
+            "os_disk": [
+              {
+                "caching": "ReadWrite",
+                "storage_account_type": "Premium_LRS"
+              }
+            ],
+            "network_interface": [
+              {
+                "name": "nic",
+                "primary": true,
+                "ip_configuration": [
+                  {
+                    "name": "ipconfig",
+                    "primary": true
+                  }
+                ]
+              }
+            ],
+            "admin_username": "adminuser",
+            "upgrade_mode": "Manual",
+            "single_placement_group": true,
+            "overprovision": true,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_managed_disk.raw_disk1",
+          "mode": "managed",
+          "type": "azurerm_managed_disk",
+          "name": "raw_disk1",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus2",
+            "name": "raw-input-disk-1",
+            "resource_group_name": "media-processing-rg",
+            "storage_account_type": "Premium_LRS",
+            "disk_size_gb": 1024,
+            "create_option": "Empty",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_managed_disk.raw_disk2",
+          "mode": "managed",
+          "type": "azurerm_managed_disk",
+          "name": "raw_disk2",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus2",
+            "name": "raw-input-disk-2",
+            "resource_group_name": "media-processing-rg",
+            "storage_account_type": "Premium_LRS",
+            "disk_size_gb": 1024,
+            "create_option": "Empty",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_managed_disk.output_disk",
+          "mode": "managed",
+          "type": "azurerm_managed_disk",
+          "name": "output_disk",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus2",
+            "name": "processed-output-disk",
+            "resource_group_name": "media-processing-rg",
+            "storage_account_type": "StandardSSD_LRS",
+            "disk_size_gb": 512,
+            "create_option": "Empty",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_storage_account.media_store",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "media_store",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 4,
+          "values": {
+            "location": "westus2",
+            "name": "mediaprocessingstorage",
+            "resource_group_name": "media-processing-rg",
+            "account_tier": "Premium",
+            "account_replication_type": "GRS",
+            "account_kind": "BlockBlobStorage",
+            "min_tls_version": "TLS1_2",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "primary_access_key": true,
+            "primary_connection_string": true
+          }
+        },
+        {
+          "address": "azurerm_redis_cache.cache",
+          "mode": "managed",
+          "type": "azurerm_redis_cache",
+          "name": "cache",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus2",
+            "name": "media-redis",
+            "resource_group_name": "media-processing-rg",
+            "sku": [
+              {
+                "name": "Premium",
+                "family": "P",
+                "capacity": 3
+              }
+            ],
+            "minimum_tls_version": "1.2",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_servicebus_namespace.sb",
+          "mode": "managed",
+          "type": "azurerm_servicebus_namespace",
+          "name": "sb",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "location": "westus2",
+            "name": "media-sb",
+            "resource_group_name": "media-processing-rg",
+            "sku": "Premium",
+            "capacity": 2,
+            "local_auth_enabled": true,
+            "minimum_tls_version": "1.2",
+            "premium_messaging_partitions": 2,
+            "public_network_access_enabled": true,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_eventhub_namespace.events",
+          "mode": "managed",
+          "type": "azurerm_eventhub_namespace",
+          "name": "events",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westus2",
+            "name": "media-events",
+            "resource_group_name": "media-processing-rg",
+            "sku": "Standard",
+            "capacity": 5,
+            "auto_inflate_enabled": false,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_container_registry.acr",
+          "mode": "managed",
+          "type": "azurerm_container_registry",
+          "name": "acr",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "location": "westus2",
+            "name": "mediaprocessingacr",
+            "resource_group_name": "media-processing-rg",
+            "sku": "Premium",
+            "admin_enabled": true,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.logs",
+          "mode": "managed",
+          "type": "azurerm_log_analytics_workspace",
+          "name": "logs",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 3,
+          "values": {
+            "location": "westus2",
+            "name": "media-logs",
+            "resource_group_name": "media-processing-rg",
+            "sku": "PerGB2018",
+            "retention_in_days": 30,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "media-processing-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.vnet",
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "vnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "media-vnet",
+          "address_space": ["10.7.0.0/16"],
+          "resource_group_name": "media-processing-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet.vmss_subnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "vmss_subnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "vmss-subnet",
+          "resource_group_name": "media-processing-rg",
+          "virtual_network_name": "media-vnet",
+          "address_prefixes": ["10.7.1.0/24"],
+          "delegation": [],
+          "service_endpoints": null,
+          "service_endpoint_policy_ids": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet.storage_subnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "storage_subnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "name": "storage-subnet",
+          "resource_group_name": "media-processing-rg",
+          "virtual_network_name": "media-vnet",
+          "address_prefixes": ["10.7.2.0/24"],
+          "delegation": [],
+          "service_endpoints": null,
+          "service_endpoint_policy_ids": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.vmss_nsg",
+      "mode": "managed",
+      "type": "azurerm_network_security_group",
+      "name": "vmss_nsg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "vmss-nsg",
+          "resource_group_name": "media-processing-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_linux_virtual_machine_scale_set.encoder",
+      "mode": "managed",
+      "type": "azurerm_linux_virtual_machine_scale_set",
+      "name": "encoder",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "media-encoder-vmss",
+          "resource_group_name": "media-processing-rg",
+          "sku": "Standard_D8s_v3",
+          "instances": 4,
+          "os_disk": [
+            {
+              "caching": "ReadWrite",
+              "storage_account_type": "Premium_LRS"
+            }
+          ],
+          "network_interface": [
+            {
+              "name": "nic",
+              "primary": true,
+              "ip_configuration": [
+                {
+                  "name": "ipconfig",
+                  "primary": true
+                }
+              ]
+            }
+          ],
+          "admin_username": "adminuser",
+          "upgrade_mode": "Manual",
+          "single_placement_group": true,
+          "overprovision": true,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_managed_disk.raw_disk1",
+      "mode": "managed",
+      "type": "azurerm_managed_disk",
+      "name": "raw_disk1",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "raw-input-disk-1",
+          "resource_group_name": "media-processing-rg",
+          "storage_account_type": "Premium_LRS",
+          "disk_size_gb": 1024,
+          "create_option": "Empty",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_managed_disk.raw_disk2",
+      "mode": "managed",
+      "type": "azurerm_managed_disk",
+      "name": "raw_disk2",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "raw-input-disk-2",
+          "resource_group_name": "media-processing-rg",
+          "storage_account_type": "Premium_LRS",
+          "disk_size_gb": 1024,
+          "create_option": "Empty",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_managed_disk.output_disk",
+      "mode": "managed",
+      "type": "azurerm_managed_disk",
+      "name": "output_disk",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "processed-output-disk",
+          "resource_group_name": "media-processing-rg",
+          "storage_account_type": "StandardSSD_LRS",
+          "disk_size_gb": 512,
+          "create_option": "Empty",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_storage_account.media_store",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "media_store",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "mediaprocessingstorage",
+          "resource_group_name": "media-processing-rg",
+          "account_tier": "Premium",
+          "account_replication_type": "GRS",
+          "account_kind": "BlockBlobStorage",
+          "min_tls_version": "TLS1_2",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {
+          "primary_access_key": true,
+          "primary_connection_string": true
+        }
+      }
+    },
+    {
+      "address": "azurerm_redis_cache.cache",
+      "mode": "managed",
+      "type": "azurerm_redis_cache",
+      "name": "cache",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "media-redis",
+          "resource_group_name": "media-processing-rg",
+          "sku": [
+            {
+              "name": "Premium",
+              "family": "P",
+              "capacity": 3
+            }
+          ],
+          "minimum_tls_version": "1.2",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_servicebus_namespace.sb",
+      "mode": "managed",
+      "type": "azurerm_servicebus_namespace",
+      "name": "sb",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "media-sb",
+          "resource_group_name": "media-processing-rg",
+          "sku": "Premium",
+          "capacity": 2,
+          "local_auth_enabled": true,
+          "minimum_tls_version": "1.2",
+          "premium_messaging_partitions": 2,
+          "public_network_access_enabled": true,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_eventhub_namespace.events",
+      "mode": "managed",
+      "type": "azurerm_eventhub_namespace",
+      "name": "events",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "media-events",
+          "resource_group_name": "media-processing-rg",
+          "sku": "Standard",
+          "capacity": 5,
+          "auto_inflate_enabled": false,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_container_registry.acr",
+      "mode": "managed",
+      "type": "azurerm_container_registry",
+      "name": "acr",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "mediaprocessingacr",
+          "resource_group_name": "media-processing-rg",
+          "sku": "Premium",
+          "admin_enabled": true,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.logs",
+      "mode": "managed",
+      "type": "azurerm_log_analytics_workspace",
+      "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "location": "westus2",
+          "name": "media-logs",
+          "resource_group_name": "media-processing-rg",
+          "sku": "PerGB2018",
+          "retention_in_days": 30,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {"id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": []
+    }
+  },
+  "timestamp": "2024-04-03T00:00:00Z"
+}

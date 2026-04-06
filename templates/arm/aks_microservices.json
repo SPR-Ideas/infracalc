@@ -1,0 +1,164 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location":          { "type": "string", "defaultValue": "eastus" },
+    "environment":       { "type": "string", "defaultValue": "prod" },
+    "systemNodeSize":    { "type": "string", "defaultValue": "Standard_D4s_v3" },
+    "systemNodeCount":   { "type": "int",    "defaultValue": 3 },
+    "appNodeSize":       { "type": "string", "defaultValue": "Standard_D8s_v3" },
+    "appNodeCount":      { "type": "int",    "defaultValue": 5 },
+    "gpuNodeSize":       { "type": "string", "defaultValue": "Standard_NC6s_v3" },
+    "gpuNodeCount":      { "type": "int",    "defaultValue": 2 },
+    "pgSku":             { "type": "string", "defaultValue": "Standard_D4ds_v4" },
+    "redisTier":         { "type": "string", "defaultValue": "Premium" },
+    "redisCapacity":     { "type": "int",    "defaultValue": 1 },
+    "acrSku":            { "type": "string", "defaultValue": "Premium" },
+    "sbSku":             { "type": "string", "defaultValue": "Standard" },
+    "ehThroughput":      { "type": "int",    "defaultValue": 4 }
+  },
+  "variables": {
+    "prefix": "[concat('aks-', parameters('environment'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.ContainerService/managedClusters",
+      "apiVersion": "2023-05-01",
+      "name": "[concat(variables('prefix'), '-cluster')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "agentPoolProfiles": [
+          {
+            "name": "system",
+            "vmSize": "[parameters('systemNodeSize')]",
+            "count": "[parameters('systemNodeCount')]",
+            "mode": "System"
+          },
+          {
+            "name": "apppool",
+            "vmSize": "[parameters('appNodeSize')]",
+            "count": "[parameters('appNodeCount')]",
+            "mode": "User"
+          },
+          {
+            "name": "gpupool",
+            "vmSize": "[parameters('gpuNodeSize')]",
+            "count": "[parameters('gpuNodeCount')]",
+            "mode": "User"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.ContainerRegistry/registries",
+      "apiVersion": "2023-07-01",
+      "name": "[concat('acr', parameters('environment'), 'micro')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "[parameters('acrSku')]" }
+    },
+    {
+      "type": "Microsoft.DBforPostgreSQL/flexibleServers",
+      "apiVersion": "2023-03-01-preview",
+      "name": "[concat(variables('prefix'), '-pg')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "[parameters('pgSku')]",
+        "tier": "GeneralPurpose"
+      },
+      "properties": {
+        "storage": { "storageSizeGB": 256 },
+        "version": "15"
+      }
+    },
+    {
+      "type": "Microsoft.Cache/Redis",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-redis')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "sku": {
+          "name": "[parameters('redisTier')]",
+          "family": "P",
+          "capacity": "[parameters('redisCapacity')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces",
+      "apiVersion": "2022-10-01-preview",
+      "name": "[concat(variables('prefix'), '-sb')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "[parameters('sbSku')]",
+        "tier": "[parameters('sbSku')]"
+      }
+    },
+    {
+      "type": "Microsoft.EventHub/namespaces",
+      "apiVersion": "2022-10-01-preview",
+      "name": "[concat(variables('prefix'), '-eh')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Standard",
+        "tier": "Standard",
+        "capacity": "[parameters('ehThroughput')]"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[concat('stg', parameters('environment'), 'micro')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard_ZRS" },
+      "kind": "StorageV2"
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-01-01",
+      "name": "[concat('stg', parameters('environment'), 'backup')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard_GRS" },
+      "kind": "StorageV2"
+    },
+    {
+      "type": "Microsoft.Network/loadBalancers",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-lb')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard" },
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-ingress-pip')]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "Standard" },
+      "properties": { "publicIPAllocationMethod": "Static" }
+    },
+    {
+      "type": "Microsoft.KeyVault/vaults",
+      "apiVersion": "2023-02-01",
+      "name": "[concat(variables('prefix'), '-kv')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "sku": { "family": "A", "name": "standard" },
+        "tenantId": "placeholder"
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-vnet')]",
+      "location": "[parameters('location')]",
+      "properties": { "addressSpace": { "addressPrefixes": ["10.2.0.0/16"] } }
+    },
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-04-01",
+      "name": "[concat(variables('prefix'), '-nsg')]",
+      "location": "[parameters('location')]",
+      "properties": {}
+    }
+  ]
+}

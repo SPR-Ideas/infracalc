@@ -1,0 +1,888 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "variables": {
+    "location": {
+      "value": "westeurope"
+    },
+    "rg_name": {
+      "value": "container-platform-rg"
+    }
+  },
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westeurope",
+            "name": "container-platform-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_virtual_network.vnet",
+          "mode": "managed",
+          "type": "azurerm_virtual_network",
+          "name": "vnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "address_space": [
+              "10.2.0.0/16"
+            ],
+            "location": "westeurope",
+            "name": "aks-vnet",
+            "resource_group_name": "container-platform-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "address_space": [
+              false
+            ],
+            "subnet": []
+          }
+        },
+        {
+          "address": "azurerm_subnet.aks",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "aks",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "address_prefixes": [
+              "10.2.1.0/24"
+            ],
+            "name": "aks-subnet",
+            "resource_group_name": "container-platform-rg",
+            "virtual_network_name": "aks-vnet",
+            "delegation": [],
+            "service_endpoint_policy_ids": null,
+            "service_endpoints": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "address_prefixes": [
+              false
+            ],
+            "delegation": []
+          }
+        },
+        {
+          "address": "azurerm_subnet.data",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "address_prefixes": [
+              "10.2.2.0/24"
+            ],
+            "name": "data-subnet",
+            "resource_group_name": "container-platform-rg",
+            "virtual_network_name": "aks-vnet",
+            "delegation": [],
+            "service_endpoint_policy_ids": null,
+            "service_endpoints": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "address_prefixes": [
+              false
+            ],
+            "delegation": []
+          }
+        },
+        {
+          "address": "azurerm_network_security_group.aks_nsg",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "aks_nsg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "westeurope",
+            "name": "aks-nsg",
+            "resource_group_name": "container-platform-rg",
+            "tags": null,
+            "timeouts": null,
+            "security_rule": []
+          },
+          "sensitive_values": {
+            "security_rule": []
+          }
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.aks_assoc",
+          "mode": "managed",
+          "type": "azurerm_subnet_network_security_group_association",
+          "name": "aks_assoc",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_kubernetes_cluster.aks",
+          "mode": "managed",
+          "type": "azurerm_kubernetes_cluster",
+          "name": "aks",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "dns_prefix": "containerplatform",
+            "location": "westeurope",
+            "name": "container-platform-aks",
+            "resource_group_name": "container-platform-rg",
+            "tags": null,
+            "timeouts": null,
+            "kubernetes_version": null,
+            "node_resource_group": null,
+            "private_cluster_enabled": false,
+            "default_node_pool": [
+              {
+                "name": "systempool",
+                "node_count": 2,
+                "vm_size": "Standard_D2s_v3",
+                "enable_auto_scaling": false,
+                "max_count": null,
+                "min_count": null,
+                "os_disk_size_gb": 128,
+                "type": "VirtualMachineScaleSets"
+              }
+            ],
+            "identity": [
+              {
+                "type": "SystemAssigned",
+                "identity_ids": null
+              }
+            ],
+            "network_profile": []
+          },
+          "sensitive_values": {
+            "agent_pool_profile": [],
+            "default_node_pool": [
+              {}
+            ],
+            "identity": [
+              {}
+            ],
+            "kube_admin_config": true,
+            "kube_config": true,
+            "network_profile": []
+          }
+        },
+        {
+          "address": "azurerm_kubernetes_cluster_node_pool.workload",
+          "mode": "managed",
+          "type": "azurerm_kubernetes_cluster_node_pool",
+          "name": "workload",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "name": "workloadpool",
+            "vm_size": "Standard_D4s_v3",
+            "node_count": 3,
+            "enable_auto_scaling": false,
+            "max_count": null,
+            "min_count": null,
+            "os_disk_size_gb": 128,
+            "os_type": "Linux",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_container_registry.acr",
+          "mode": "managed",
+          "type": "azurerm_container_registry",
+          "name": "acr",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "admin_enabled": false,
+            "location": "westeurope",
+            "name": "containerplatformacr",
+            "resource_group_name": "container-platform-rg",
+            "sku": "Premium",
+            "tags": null,
+            "timeouts": null,
+            "georeplications": [],
+            "network_rule_set": [],
+            "public_network_access_enabled": true,
+            "quarantine_policy_enabled": false,
+            "retention_policy": [],
+            "trust_policy": [],
+            "zone_redundancy_enabled": false
+          },
+          "sensitive_values": {
+            "georeplications": [],
+            "network_rule_set": [],
+            "retention_policy": [],
+            "trust_policy": []
+          }
+        },
+        {
+          "address": "azurerm_postgresql_flexible_server.postgres",
+          "mode": "managed",
+          "type": "azurerm_postgresql_flexible_server",
+          "name": "postgres",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "administrator_login": "psqladmin",
+            "backup_retention_days": 7,
+            "create_mode": null,
+            "delegated_subnet_id": null,
+            "geo_redundant_backup_enabled": false,
+            "high_availability": [],
+            "location": "westeurope",
+            "name": "container-platform-postgres",
+            "resource_group_name": "container-platform-rg",
+            "sku_name": "GP_Standard_D4s_v3",
+            "storage_mb": 65536,
+            "tags": null,
+            "timeouts": null,
+            "version": "15",
+            "zone": null
+          },
+          "sensitive_values": {
+            "administrator_password": true,
+            "authentication": [],
+            "customer_managed_key": [],
+            "high_availability": [],
+            "maintenance_window": []
+          }
+        },
+        {
+          "address": "azurerm_redis_cache.redis",
+          "mode": "managed",
+          "type": "azurerm_redis_cache",
+          "name": "redis",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "capacity": 1,
+            "enable_non_ssl_port": false,
+            "family": "P",
+            "location": "westeurope",
+            "minimum_tls_version": "1.2",
+            "name": "container-platform-redis",
+            "resource_group_name": "container-platform-rg",
+            "sku_name": "Premium",
+            "tags": null,
+            "timeouts": null,
+            "shard_count": 0
+          },
+          "sensitive_values": {
+            "patch_schedule": [],
+            "redis_configuration": [
+              {}
+            ]
+          }
+        },
+        {
+          "address": "azurerm_storage_account.storage",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "storage",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 4,
+          "values": {
+            "account_kind": "StorageV2",
+            "account_replication_type": "LRS",
+            "account_tier": "Standard",
+            "allow_nested_items_to_be_public": true,
+            "cross_tenant_replication_enabled": true,
+            "location": "westeurope",
+            "min_tls_version": "TLS1_2",
+            "name": "containerplatformstorage",
+            "resource_group_name": "container-platform-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "blob_properties": [],
+            "customer_managed_key": [],
+            "identity": [],
+            "network_rules": [],
+            "primary_access_key": true,
+            "primary_connection_string": true,
+            "queue_properties": [],
+            "routing": [],
+            "secondary_access_key": true,
+            "secondary_connection_string": true,
+            "share_properties": [],
+            "static_website": []
+          }
+        },
+        {
+          "address": "azurerm_eventhub_namespace.eventhub",
+          "mode": "managed",
+          "type": "azurerm_eventhub_namespace",
+          "name": "eventhub",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "auto_inflate_enabled": false,
+            "capacity": 1,
+            "dedicated_cluster_id": null,
+            "location": "westeurope",
+            "maximum_throughput_units": 0,
+            "name": "container-platform-eventhub",
+            "resource_group_name": "container-platform-rg",
+            "sku": "Standard",
+            "tags": null,
+            "timeouts": null,
+            "local_authentication_enabled": true,
+            "minimum_tls_version": "1.2",
+            "network_rulesets": [],
+            "public_network_access_enabled": true
+          },
+          "sensitive_values": {
+            "network_rulesets": []
+          }
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.logs",
+          "mode": "managed",
+          "type": "azurerm_log_analytics_workspace",
+          "name": "logs",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 3,
+          "values": {
+            "allow_resource_only_permissions": true,
+            "cmk_for_query_forced": null,
+            "daily_quota_gb": null,
+            "internet_ingestion_enabled": true,
+            "internet_query_enabled": true,
+            "local_authentication_disabled": false,
+            "location": "westeurope",
+            "name": "container-platform-logs",
+            "resource_group_name": "container-platform-rg",
+            "retention_in_days": 30,
+            "sku": "PerGB2018",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "westeurope",
+          "name": "container-platform-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.vnet",
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "vnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_space": [
+            "10.2.0.0/16"
+          ],
+          "location": "westeurope",
+          "name": "aks-vnet",
+          "resource_group_name": "container-platform-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "address_space": [
+            false
+          ],
+          "subnet": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.aks",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "aks",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_prefixes": [
+            "10.2.1.0/24"
+          ],
+          "name": "aks-subnet",
+          "resource_group_name": "container-platform-rg",
+          "virtual_network_name": "aks-vnet",
+          "delegation": [],
+          "service_endpoint_policy_ids": null,
+          "service_endpoints": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "address_prefixes": [
+            false
+          ],
+          "delegation": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.data",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_prefixes": [
+            "10.2.2.0/24"
+          ],
+          "name": "data-subnet",
+          "resource_group_name": "container-platform-rg",
+          "virtual_network_name": "aks-vnet",
+          "delegation": [],
+          "service_endpoint_policy_ids": null,
+          "service_endpoints": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "address_prefixes": [
+            false
+          ],
+          "delegation": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.aks_nsg",
+      "mode": "managed",
+      "type": "azurerm_network_security_group",
+      "name": "aks_nsg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "westeurope",
+          "name": "aks-nsg",
+          "resource_group_name": "container-platform-rg",
+          "tags": null,
+          "timeouts": null,
+          "security_rule": []
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "security_rule": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.aks_assoc",
+      "mode": "managed",
+      "type": "azurerm_subnet_network_security_group_association",
+      "name": "aks_assoc",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_kubernetes_cluster.aks",
+      "mode": "managed",
+      "type": "azurerm_kubernetes_cluster",
+      "name": "aks",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "dns_prefix": "containerplatform",
+          "location": "westeurope",
+          "name": "container-platform-aks",
+          "resource_group_name": "container-platform-rg",
+          "tags": null,
+          "timeouts": null,
+          "kubernetes_version": null,
+          "node_resource_group": null,
+          "private_cluster_enabled": false,
+          "default_node_pool": [
+            {
+              "name": "systempool",
+              "node_count": 2,
+              "vm_size": "Standard_D2s_v3",
+              "enable_auto_scaling": false,
+              "max_count": null,
+              "min_count": null,
+              "os_disk_size_gb": 128,
+              "type": "VirtualMachineScaleSets"
+            }
+          ],
+          "identity": [
+            {
+              "type": "SystemAssigned",
+              "identity_ids": null
+            }
+          ],
+          "network_profile": []
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "agent_pool_profile": [],
+          "default_node_pool": [
+            {}
+          ],
+          "identity": [
+            {}
+          ],
+          "kube_admin_config": true,
+          "kube_config": true,
+          "network_profile": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_kubernetes_cluster_node_pool.workload",
+      "mode": "managed",
+      "type": "azurerm_kubernetes_cluster_node_pool",
+      "name": "workload",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "workloadpool",
+          "vm_size": "Standard_D4s_v3",
+          "node_count": 3,
+          "enable_auto_scaling": false,
+          "max_count": null,
+          "min_count": null,
+          "os_disk_size_gb": 128,
+          "os_type": "Linux",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_container_registry.acr",
+      "mode": "managed",
+      "type": "azurerm_container_registry",
+      "name": "acr",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "admin_enabled": false,
+          "location": "westeurope",
+          "name": "containerplatformacr",
+          "resource_group_name": "container-platform-rg",
+          "sku": "Premium",
+          "tags": null,
+          "timeouts": null,
+          "georeplications": [],
+          "network_rule_set": [],
+          "public_network_access_enabled": true,
+          "quarantine_policy_enabled": false,
+          "retention_policy": [],
+          "trust_policy": [],
+          "zone_redundancy_enabled": false
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "georeplications": [],
+          "network_rule_set": [],
+          "retention_policy": [],
+          "trust_policy": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_postgresql_flexible_server.postgres",
+      "mode": "managed",
+      "type": "azurerm_postgresql_flexible_server",
+      "name": "postgres",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "administrator_login": "psqladmin",
+          "backup_retention_days": 7,
+          "create_mode": null,
+          "delegated_subnet_id": null,
+          "geo_redundant_backup_enabled": false,
+          "high_availability": [],
+          "location": "westeurope",
+          "name": "container-platform-postgres",
+          "resource_group_name": "container-platform-rg",
+          "sku_name": "GP_Standard_D4s_v3",
+          "storage_mb": 65536,
+          "tags": null,
+          "timeouts": null,
+          "version": "15",
+          "zone": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "administrator_password": true,
+          "authentication": [],
+          "customer_managed_key": [],
+          "high_availability": [],
+          "maintenance_window": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_redis_cache.redis",
+      "mode": "managed",
+      "type": "azurerm_redis_cache",
+      "name": "redis",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "capacity": 1,
+          "enable_non_ssl_port": false,
+          "family": "P",
+          "location": "westeurope",
+          "minimum_tls_version": "1.2",
+          "name": "container-platform-redis",
+          "resource_group_name": "container-platform-rg",
+          "sku_name": "Premium",
+          "tags": null,
+          "timeouts": null,
+          "shard_count": 0
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "patch_schedule": [],
+          "redis_configuration": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.storage",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "storage",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "account_kind": "StorageV2",
+          "account_replication_type": "LRS",
+          "account_tier": "Standard",
+          "allow_nested_items_to_be_public": true,
+          "cross_tenant_replication_enabled": true,
+          "location": "westeurope",
+          "min_tls_version": "TLS1_2",
+          "name": "containerplatformstorage",
+          "resource_group_name": "container-platform-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "blob_properties": [],
+          "customer_managed_key": [],
+          "identity": [],
+          "network_rules": [],
+          "primary_access_key": true,
+          "primary_connection_string": true,
+          "queue_properties": [],
+          "routing": [],
+          "secondary_access_key": true,
+          "secondary_connection_string": true,
+          "share_properties": [],
+          "static_website": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_eventhub_namespace.eventhub",
+      "mode": "managed",
+      "type": "azurerm_eventhub_namespace",
+      "name": "eventhub",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "auto_inflate_enabled": false,
+          "capacity": 1,
+          "dedicated_cluster_id": null,
+          "location": "westeurope",
+          "maximum_throughput_units": 0,
+          "name": "container-platform-eventhub",
+          "resource_group_name": "container-platform-rg",
+          "sku": "Standard",
+          "tags": null,
+          "timeouts": null,
+          "local_authentication_enabled": true,
+          "minimum_tls_version": "1.2",
+          "network_rulesets": [],
+          "public_network_access_enabled": true
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "network_rulesets": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.logs",
+      "mode": "managed",
+      "type": "azurerm_log_analytics_workspace",
+      "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "allow_resource_only_permissions": true,
+          "cmk_for_query_forced": null,
+          "daily_quota_gb": null,
+          "internet_ingestion_enabled": true,
+          "internet_query_enabled": true,
+          "local_authentication_disabled": false,
+          "location": "westeurope",
+          "name": "container-platform-logs",
+          "resource_group_name": "container-platform-rg",
+          "retention_in_days": 30,
+          "sku": "PerGB2018",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": []
+    }
+  },
+  "timestamp": "2024-04-03T00:00:00Z"
+}

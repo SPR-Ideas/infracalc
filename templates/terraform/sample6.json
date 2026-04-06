@@ -1,0 +1,1146 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "variables": {
+    "location": {
+      "value": "australiaeast"
+    },
+    "rg_name": {
+      "value": "devtest-rg"
+    }
+  },
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "australiaeast",
+            "name": "devtest-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_virtual_network.vnet",
+          "mode": "managed",
+          "type": "azurerm_virtual_network",
+          "name": "vnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "address_space": [
+              "10.4.0.0/16"
+            ],
+            "location": "australiaeast",
+            "name": "devtest-vnet",
+            "resource_group_name": "devtest-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet.vm_subnet",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "vm_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "address_prefixes": [
+              "10.4.1.0/24"
+            ],
+            "name": "vm-subnet",
+            "resource_group_name": "devtest-rg",
+            "virtual_network_name": "devtest-vnet",
+            "delegation": [],
+            "service_endpoint_policy_ids": null,
+            "service_endpoints": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet.aks_subnet",
+          "mode": "managed",
+          "type": "azurerm_subnet",
+          "name": "aks_subnet",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "address_prefixes": [
+              "10.4.2.0/24"
+            ],
+            "name": "aks-subnet",
+            "resource_group_name": "devtest-rg",
+            "virtual_network_name": "devtest-vnet",
+            "delegation": [],
+            "service_endpoint_policy_ids": null,
+            "service_endpoints": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_network_security_group.vm_nsg",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "vm_nsg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "australiaeast",
+            "name": "vm-nsg",
+            "resource_group_name": "devtest-rg",
+            "tags": null,
+            "timeouts": null,
+            "security_rule": [
+              {
+                "access": "Allow",
+                "description": "",
+                "destination_address_prefix": "*",
+                "destination_address_prefixes": [],
+                "destination_application_security_group_ids": [],
+                "destination_port_range": "3389",
+                "destination_port_ranges": [],
+                "direction": "Inbound",
+                "name": "allow-rdp-internal",
+                "priority": 100,
+                "protocol": "Tcp",
+                "source_address_prefix": "10.0.0.0/8",
+                "source_address_prefixes": [],
+                "source_application_security_group_ids": [],
+                "source_port_range": "*",
+                "source_port_ranges": []
+              }
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_subnet_network_security_group_association.vm_assoc",
+          "mode": "managed",
+          "type": "azurerm_subnet_network_security_group_association",
+          "name": "vm_assoc",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_network_interface.vm1_nic",
+          "mode": "managed",
+          "type": "azurerm_network_interface",
+          "name": "vm1_nic",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "australiaeast",
+            "name": "vm1-nic",
+            "resource_group_name": "devtest-rg",
+            "tags": null,
+            "timeouts": null,
+            "ip_configuration": [
+              {
+                "name": "internal",
+                "private_ip_address_allocation": "Dynamic"
+              }
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_network_interface.vm2_nic",
+          "mode": "managed",
+          "type": "azurerm_network_interface",
+          "name": "vm2_nic",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "australiaeast",
+            "name": "vm2-nic",
+            "resource_group_name": "devtest-rg",
+            "tags": null,
+            "timeouts": null,
+            "ip_configuration": [
+              {
+                "name": "internal",
+                "private_ip_address_allocation": "Dynamic"
+              }
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_windows_virtual_machine.dev_vm",
+          "mode": "managed",
+          "type": "azurerm_windows_virtual_machine",
+          "name": "dev_vm",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "australiaeast",
+            "name": "devtest-vm",
+            "resource_group_name": "devtest-rg",
+            "size": "Standard_B2s",
+            "admin_username": "adminuser",
+            "tags": null,
+            "timeouts": null,
+            "os_disk": [
+              {
+                "caching": "ReadWrite",
+                "storage_account_type": "Standard_LRS"
+              }
+            ],
+            "source_image_reference": [
+              {
+                "publisher": "MicrosoftWindowsServer",
+                "offer": "WindowsServer",
+                "sku": "2022-Datacenter",
+                "version": "latest"
+              }
+            ],
+            "network_interface_ids": [
+              "vm1_nic"
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_linux_virtual_machine.build_vm",
+          "mode": "managed",
+          "type": "azurerm_linux_virtual_machine",
+          "name": "build_vm",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "australiaeast",
+            "name": "build-server-vm",
+            "resource_group_name": "devtest-rg",
+            "size": "Standard_B4ms",
+            "admin_username": "adminuser",
+            "tags": null,
+            "timeouts": null,
+            "os_disk": [
+              {
+                "caching": "ReadWrite",
+                "storage_account_type": "Premium_LRS"
+              }
+            ],
+            "source_image_reference": [
+              {
+                "publisher": "Canonical",
+                "offer": "0001-com-ubuntu-server-jammy",
+                "sku": "22_04-lts-gen2",
+                "version": "latest"
+              }
+            ],
+            "network_interface_ids": [
+              "vm2_nic"
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_service_plan.basic_plan",
+          "mode": "managed",
+          "type": "azurerm_service_plan",
+          "name": "basic_plan",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "location": "australiaeast",
+            "name": "devtest-app-plan",
+            "os_type": "Windows",
+            "sku_name": "B1",
+            "resource_group_name": "devtest-rg",
+            "worker_count": 2,
+            "tags": null,
+            "timeouts": null,
+            "per_site_scaling_enabled": false,
+            "premium_plan_auto_scale_enabled": false,
+            "zone_balancing_enabled": null,
+            "app_service_environment_id": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_windows_web_app.app",
+          "mode": "managed",
+          "type": "azurerm_windows_web_app",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "australiaeast",
+            "name": "devtest-web-app",
+            "resource_group_name": "devtest-rg",
+            "tags": null,
+            "timeouts": null,
+            "https_only": false
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_server.sql",
+          "mode": "managed",
+          "type": "azurerm_mssql_server",
+          "name": "sql",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "administrator_login": "sqladmin",
+            "location": "australiaeast",
+            "name": "devtest-sql",
+            "resource_group_name": "devtest-rg",
+            "version": "12.0",
+            "public_network_access_enabled": true,
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_database.basic_db",
+          "mode": "managed",
+          "type": "azurerm_mssql_database",
+          "name": "basic_db",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "create_mode": "Default",
+            "elastic_pool_id": null,
+            "geo_backup_enabled": false,
+            "identity": [],
+            "import": [],
+            "name": "devtest-db",
+            "sku_name": "Basic",
+            "storage_account_type": "Local",
+            "tags": null,
+            "timeouts": null,
+            "transparent_data_encryption_enabled": true,
+            "transparent_data_encryption_key_automatic_rotation_enabled": false,
+            "transparent_data_encryption_key_vault_key_id": null,
+            "recover_database_id": null,
+            "recovery_point_id": null,
+            "restore_dropped_database_id": null,
+            "restore_long_term_retention_backup_id": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_redis_cache.basic_redis",
+          "mode": "managed",
+          "type": "azurerm_redis_cache",
+          "name": "basic_redis",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 1,
+          "values": {
+            "capacity": 0,
+            "enable_non_ssl_port": false,
+            "family": "C",
+            "location": "australiaeast",
+            "minimum_tls_version": "1.2",
+            "name": "devtest-redis",
+            "resource_group_name": "devtest-rg",
+            "sku_name": "Basic",
+            "tags": null,
+            "timeouts": null,
+            "shard_count": 0
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_container_registry.acr",
+          "mode": "managed",
+          "type": "azurerm_container_registry",
+          "name": "acr",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "admin_enabled": true,
+            "location": "australiaeast",
+            "name": "devtestacr",
+            "resource_group_name": "devtest-rg",
+            "sku": "Basic",
+            "tags": null,
+            "timeouts": null,
+            "georeplications": [],
+            "public_network_access_enabled": true,
+            "quarantine_policy_enabled": false
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_key_vault.kv_premium",
+          "mode": "managed",
+          "type": "azurerm_key_vault",
+          "name": "kv_premium",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "enabled_for_deployment": null,
+            "enabled_for_disk_encryption": null,
+            "enabled_for_template_deployment": null,
+            "location": "australiaeast",
+            "name": "devtest-kv-premium",
+            "public_network_access_enabled": true,
+            "purge_protection_enabled": null,
+            "resource_group_name": "devtest-rg",
+            "sku_name": "premium",
+            "soft_delete_retention_days": 90,
+            "tags": null,
+            "tenant_id": "00000000-0000-0000-0000-000000000000",
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_storage_account.premium_storage",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "premium_storage",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 4,
+          "values": {
+            "account_kind": "BlockBlobStorage",
+            "account_replication_type": "LRS",
+            "account_tier": "Premium",
+            "location": "australiaeast",
+            "min_tls_version": "TLS1_2",
+            "name": "devtestpremiumstorage",
+            "resource_group_name": "devtest-rg",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_kubernetes_cluster.devtest_aks",
+          "mode": "managed",
+          "type": "azurerm_kubernetes_cluster",
+          "name": "devtest_aks",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "dns_prefix": "devtestaks",
+            "location": "australiaeast",
+            "name": "devtest-aks",
+            "resource_group_name": "devtest-rg",
+            "tags": null,
+            "timeouts": null,
+            "private_cluster_enabled": false,
+            "kubernetes_version": null,
+            "default_node_pool": [
+              {
+                "name": "default",
+                "node_count": 1,
+                "vm_size": "Standard_B2s",
+                "enable_auto_scaling": false,
+                "max_count": null,
+                "min_count": null,
+                "os_disk_size_gb": 128,
+                "type": "VirtualMachineScaleSets"
+              }
+            ],
+            "identity": [
+              {
+                "type": "SystemAssigned",
+                "identity_ids": null
+              }
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_application_insights.appinsights",
+          "mode": "managed",
+          "type": "azurerm_application_insights",
+          "name": "appinsights",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 2,
+          "values": {
+            "application_type": "web",
+            "location": "australiaeast",
+            "name": "devtest-appinsights",
+            "resource_group_name": "devtest-rg",
+            "tags": null,
+            "timeouts": null,
+            "daily_data_cap_in_gb": 100,
+            "retention_in_days": 90,
+            "sampling_percentage": 100,
+            "workspace_id": null
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "australiaeast",
+          "name": "devtest-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.vnet",
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "vnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_space": [
+            "10.4.0.0/16"
+          ],
+          "location": "australiaeast",
+          "name": "devtest-vnet",
+          "resource_group_name": "devtest-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet.vm_subnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "vm_subnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_prefixes": [
+            "10.4.1.0/24"
+          ],
+          "name": "vm-subnet",
+          "resource_group_name": "devtest-rg",
+          "virtual_network_name": "devtest-vnet",
+          "delegation": [],
+          "service_endpoint_policy_ids": null,
+          "service_endpoints": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet.aks_subnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "aks_subnet",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_prefixes": [
+            "10.4.2.0/24"
+          ],
+          "name": "aks-subnet",
+          "resource_group_name": "devtest-rg",
+          "virtual_network_name": "devtest-vnet",
+          "delegation": [],
+          "service_endpoint_policy_ids": null,
+          "service_endpoints": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.vm_nsg",
+      "mode": "managed",
+      "type": "azurerm_network_security_group",
+      "name": "vm_nsg",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "australiaeast",
+          "name": "vm-nsg",
+          "resource_group_name": "devtest-rg",
+          "tags": null,
+          "timeouts": null,
+          "security_rule": [
+            {
+              "access": "Allow",
+              "description": "",
+              "destination_address_prefix": "*",
+              "destination_address_prefixes": [],
+              "destination_application_security_group_ids": [],
+              "destination_port_range": "3389",
+              "destination_port_ranges": [],
+              "direction": "Inbound",
+              "name": "allow-rdp-internal",
+              "priority": 100,
+              "protocol": "Tcp",
+              "source_address_prefix": "10.0.0.0/8",
+              "source_address_prefixes": [],
+              "source_application_security_group_ids": [],
+              "source_port_range": "*",
+              "source_port_ranges": []
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.vm_assoc",
+      "mode": "managed",
+      "type": "azurerm_subnet_network_security_group_association",
+      "name": "vm_assoc",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_network_interface.vm1_nic",
+      "mode": "managed",
+      "type": "azurerm_network_interface",
+      "name": "vm1_nic",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "australiaeast",
+          "name": "vm1-nic",
+          "resource_group_name": "devtest-rg",
+          "tags": null,
+          "timeouts": null,
+          "ip_configuration": [
+            {
+              "name": "internal",
+              "private_ip_address_allocation": "Dynamic"
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_network_interface.vm2_nic",
+      "mode": "managed",
+      "type": "azurerm_network_interface",
+      "name": "vm2_nic",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "australiaeast",
+          "name": "vm2-nic",
+          "resource_group_name": "devtest-rg",
+          "tags": null,
+          "timeouts": null,
+          "ip_configuration": [
+            {
+              "name": "internal",
+              "private_ip_address_allocation": "Dynamic"
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_windows_virtual_machine.dev_vm",
+      "mode": "managed",
+      "type": "azurerm_windows_virtual_machine",
+      "name": "dev_vm",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "australiaeast",
+          "name": "devtest-vm",
+          "resource_group_name": "devtest-rg",
+          "size": "Standard_B2s",
+          "admin_username": "adminuser",
+          "tags": null,
+          "timeouts": null,
+          "os_disk": [
+            {
+              "caching": "ReadWrite",
+              "storage_account_type": "Standard_LRS"
+            }
+          ],
+          "source_image_reference": [
+            {
+              "publisher": "MicrosoftWindowsServer",
+              "offer": "WindowsServer",
+              "sku": "2022-Datacenter",
+              "version": "latest"
+            }
+          ],
+          "network_interface_ids": [
+            "vm1_nic"
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_linux_virtual_machine.build_vm",
+      "mode": "managed",
+      "type": "azurerm_linux_virtual_machine",
+      "name": "build_vm",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "australiaeast",
+          "name": "build-server-vm",
+          "resource_group_name": "devtest-rg",
+          "size": "Standard_B4ms",
+          "admin_username": "adminuser",
+          "tags": null,
+          "timeouts": null,
+          "os_disk": [
+            {
+              "caching": "ReadWrite",
+              "storage_account_type": "Premium_LRS"
+            }
+          ],
+          "source_image_reference": [
+            {
+              "publisher": "Canonical",
+              "offer": "0001-com-ubuntu-server-jammy",
+              "sku": "22_04-lts-gen2",
+              "version": "latest"
+            }
+          ],
+          "network_interface_ids": [
+            "vm2_nic"
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_service_plan.basic_plan",
+      "mode": "managed",
+      "type": "azurerm_service_plan",
+      "name": "basic_plan",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "australiaeast",
+          "name": "devtest-app-plan",
+          "os_type": "Windows",
+          "sku_name": "B1",
+          "resource_group_name": "devtest-rg",
+          "worker_count": 2,
+          "tags": null,
+          "timeouts": null,
+          "per_site_scaling_enabled": false,
+          "premium_plan_auto_scale_enabled": false,
+          "zone_balancing_enabled": null,
+          "app_service_environment_id": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_windows_web_app.app",
+      "mode": "managed",
+      "type": "azurerm_windows_web_app",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "australiaeast",
+          "name": "devtest-web-app",
+          "resource_group_name": "devtest-rg",
+          "tags": null,
+          "timeouts": null,
+          "https_only": false
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_mssql_server.sql",
+      "mode": "managed",
+      "type": "azurerm_mssql_server",
+      "name": "sql",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "administrator_login": "sqladmin",
+          "location": "australiaeast",
+          "name": "devtest-sql",
+          "resource_group_name": "devtest-rg",
+          "version": "12.0",
+          "public_network_access_enabled": true,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_mssql_database.basic_db",
+      "mode": "managed",
+      "type": "azurerm_mssql_database",
+      "name": "basic_db",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "create_mode": "Default",
+          "elastic_pool_id": null,
+          "geo_backup_enabled": false,
+          "identity": [],
+          "import": [],
+          "name": "devtest-db",
+          "sku_name": "Basic",
+          "storage_account_type": "Local",
+          "tags": null,
+          "timeouts": null,
+          "transparent_data_encryption_enabled": true,
+          "transparent_data_encryption_key_automatic_rotation_enabled": false,
+          "transparent_data_encryption_key_vault_key_id": null,
+          "recover_database_id": null,
+          "recovery_point_id": null,
+          "restore_dropped_database_id": null,
+          "restore_long_term_retention_backup_id": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_redis_cache.basic_redis",
+      "mode": "managed",
+      "type": "azurerm_redis_cache",
+      "name": "basic_redis",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "capacity": 0,
+          "enable_non_ssl_port": false,
+          "family": "C",
+          "location": "australiaeast",
+          "minimum_tls_version": "1.2",
+          "name": "devtest-redis",
+          "resource_group_name": "devtest-rg",
+          "sku_name": "Basic",
+          "tags": null,
+          "timeouts": null,
+          "shard_count": 0
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_container_registry.acr",
+      "mode": "managed",
+      "type": "azurerm_container_registry",
+      "name": "acr",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "admin_enabled": true,
+          "location": "australiaeast",
+          "name": "devtestacr",
+          "resource_group_name": "devtest-rg",
+          "sku": "Basic",
+          "tags": null,
+          "timeouts": null,
+          "georeplications": [],
+          "public_network_access_enabled": true,
+          "quarantine_policy_enabled": false
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_key_vault.kv_premium",
+      "mode": "managed",
+      "type": "azurerm_key_vault",
+      "name": "kv_premium",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "enabled_for_deployment": null,
+          "enabled_for_disk_encryption": null,
+          "enabled_for_template_deployment": null,
+          "location": "australiaeast",
+          "name": "devtest-kv-premium",
+          "public_network_access_enabled": true,
+          "purge_protection_enabled": null,
+          "resource_group_name": "devtest-rg",
+          "sku_name": "premium",
+          "soft_delete_retention_days": 90,
+          "tags": null,
+          "tenant_id": "00000000-0000-0000-0000-000000000000",
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_storage_account.premium_storage",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "premium_storage",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "account_kind": "BlockBlobStorage",
+          "account_replication_type": "LRS",
+          "account_tier": "Premium",
+          "location": "australiaeast",
+          "min_tls_version": "TLS1_2",
+          "name": "devtestpremiumstorage",
+          "resource_group_name": "devtest-rg",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_kubernetes_cluster.devtest_aks",
+      "mode": "managed",
+      "type": "azurerm_kubernetes_cluster",
+      "name": "devtest_aks",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "dns_prefix": "devtestaks",
+          "location": "australiaeast",
+          "name": "devtest-aks",
+          "resource_group_name": "devtest-rg",
+          "tags": null,
+          "timeouts": null,
+          "private_cluster_enabled": false,
+          "kubernetes_version": null,
+          "default_node_pool": [
+            {
+              "name": "default",
+              "node_count": 1,
+              "vm_size": "Standard_B2s",
+              "enable_auto_scaling": false,
+              "max_count": null,
+              "min_count": null,
+              "os_disk_size_gb": 128,
+              "type": "VirtualMachineScaleSets"
+            }
+          ],
+          "identity": [
+            {
+              "type": "SystemAssigned",
+              "identity_ids": null
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_application_insights.appinsights",
+      "mode": "managed",
+      "type": "azurerm_application_insights",
+      "name": "appinsights",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "application_type": "web",
+          "location": "australiaeast",
+          "name": "devtest-appinsights",
+          "resource_group_name": "devtest-rg",
+          "tags": null,
+          "timeouts": null,
+          "daily_data_cap_in_gb": 100,
+          "retention_in_days": 90,
+          "sampling_percentage": 100,
+          "workspace_id": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": []
+    }
+  },
+  "timestamp": "2024-04-03T00:00:00Z"
+}

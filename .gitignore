@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
+
+# Terraform — ignore provider cache and ephemeral files, keep sample plan files
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfvars
+terraform/tfjson/
+terraform/tfplan.json
+terraform/main.tf
+*.tfstate
+*.tfstate.backup
+terraform
+validate.py
+
+!templates/terraform

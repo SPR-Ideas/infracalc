@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infracalc"
+version = "2.0.0"
+description = "Estimate cloud infrastructure costs from IaC templates (ARM, Bicep, Terraform) — no login required."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = ["cloud", "infrastructure", "cost", "terraform", "arm", "bicep", "finops", "iac", "devops", "aws", "azure"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "requests>=2.31.0",
+    "tabulate>=0.9.0",
+    "colorama>=0.4.6",
+]
+
+[project.scripts]
+infracalc = "infracalc.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/SPR-Ideas/infracalc"
+Repository = "https://github.com/SPR-Ideas/infracalc"
+"Bug Tracker" = "https://github.com/SPR-Ideas/infracalc/issues"
+
+[tool.setuptools.packages.find]
+include = ["infracalc*"]
+
+[tool.setuptools.package-data]
+infracalc = ["py.typed"]

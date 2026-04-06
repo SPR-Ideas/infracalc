@@ -1,0 +1,480 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.7.0",
+  "variables": {},
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.rg",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "rg-ai-platform",
+          "tags": {
+            "env": "production",
+            "project": "ai-platform"
+          }
+        }
+      }
+    },
+    {
+      "address": "azurerm_cognitive_account.openai",
+      "type": "azurerm_cognitive_account",
+      "name": "openai",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "cog-openai-prod",
+          "kind": "OpenAI",
+          "sku_name": "S0",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_cognitive_account.text_analytics",
+      "type": "azurerm_cognitive_account",
+      "name": "text_analytics",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "cog-text-analytics",
+          "kind": "TextAnalytics",
+          "sku_name": "S1",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_cognitive_account.form_recognizer",
+      "type": "azurerm_cognitive_account",
+      "name": "form_recognizer",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "cog-form-recognizer",
+          "kind": "FormRecognizer",
+          "sku_name": "S0",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_search_service.search",
+      "type": "azurerm_search_service",
+      "name": "search",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "search-ai-platform",
+          "sku": "standard",
+          "replica_count": 2,
+          "partition_count": 2,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_service_plan.asp",
+      "type": "azurerm_service_plan",
+      "name": "asp",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "asp-ai-platform",
+          "sku_name": "P2v3",
+          "os_type": "Linux",
+          "worker_count": 2,
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_linux_web_app.api",
+      "type": "azurerm_linux_web_app",
+      "name": "api",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "app-ai-api",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_redis_cache.cache",
+      "type": "azurerm_redis_cache",
+      "name": "cache",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "redis-ai-platform",
+          "family": "P",
+          "capacity": 1,
+          "sku_name": "Premium",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_storage_account.blobs",
+      "type": "azurerm_storage_account",
+      "name": "blobs",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "staiplatformprod",
+          "account_tier": "Standard",
+          "account_replication_type": "GRS",
+          "account_kind": "StorageV2",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_key_vault.kv",
+      "type": "azurerm_key_vault",
+      "name": "kv",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "kv-ai-platform",
+          "sku_name": "standard",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_application_insights.appi",
+      "type": "azurerm_application_insights",
+      "name": "appi",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "appi-ai-platform",
+          "application_type": "web",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_log_analytics_workspace.law",
+      "type": "azurerm_log_analytics_workspace",
+      "name": "law",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "law-ai-platform",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_traffic_manager_profile.tm",
+      "type": "azurerm_traffic_manager_profile",
+      "name": "tm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "global",
+          "name": "tm-ai-platform",
+          "traffic_routing_method": "Performance",
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_api_management.apim",
+      "type": "azurerm_api_management",
+      "name": "apim",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "location": "eastus2",
+          "name": "apim-ai-platform",
+          "sku_name": "Developer_1",
+          "tags": {}
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "azurerm": {
+        "name": "azurerm",
+        "full_name": "registry.terraform.io/hashicorp/azurerm",
+        "version_constraint": "~> 3.0"
+      }
+    },
+    "root_module": {}
+  },
+  "timestamp": "2024-04-03T00:00:00Z",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "azurerm_resource_group.rg",
+          "mode": "managed",
+          "type": "azurerm_resource_group",
+          "name": "rg",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "rg-ai-platform",
+            "tags": {
+              "env": "production",
+              "project": "ai-platform"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_cognitive_account.openai",
+          "mode": "managed",
+          "type": "azurerm_cognitive_account",
+          "name": "openai",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "cog-openai-prod",
+            "kind": "OpenAI",
+            "sku_name": "S0",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_cognitive_account.text_analytics",
+          "mode": "managed",
+          "type": "azurerm_cognitive_account",
+          "name": "text_analytics",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "cog-text-analytics",
+            "kind": "TextAnalytics",
+            "sku_name": "S1",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_cognitive_account.form_recognizer",
+          "mode": "managed",
+          "type": "azurerm_cognitive_account",
+          "name": "form_recognizer",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "cog-form-recognizer",
+            "kind": "FormRecognizer",
+            "sku_name": "S0",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_search_service.search",
+          "mode": "managed",
+          "type": "azurerm_search_service",
+          "name": "search",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "search-ai-platform",
+            "sku": "standard",
+            "replica_count": 2,
+            "partition_count": 2,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_service_plan.asp",
+          "mode": "managed",
+          "type": "azurerm_service_plan",
+          "name": "asp",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "asp-ai-platform",
+            "sku_name": "P2v3",
+            "os_type": "Linux",
+            "worker_count": 2,
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_linux_web_app.api",
+          "mode": "managed",
+          "type": "azurerm_linux_web_app",
+          "name": "api",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "app-ai-api",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_redis_cache.cache",
+          "mode": "managed",
+          "type": "azurerm_redis_cache",
+          "name": "cache",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "redis-ai-platform",
+            "family": "P",
+            "capacity": 1,
+            "sku_name": "Premium",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_storage_account.blobs",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "blobs",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "staiplatformprod",
+            "account_tier": "Standard",
+            "account_replication_type": "GRS",
+            "account_kind": "StorageV2",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_key_vault.kv",
+          "mode": "managed",
+          "type": "azurerm_key_vault",
+          "name": "kv",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "kv-ai-platform",
+            "sku_name": "standard",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_application_insights.appi",
+          "mode": "managed",
+          "type": "azurerm_application_insights",
+          "name": "appi",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "appi-ai-platform",
+            "application_type": "web",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_log_analytics_workspace.law",
+          "mode": "managed",
+          "type": "azurerm_log_analytics_workspace",
+          "name": "law",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "law-ai-platform",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_traffic_manager_profile.tm",
+          "mode": "managed",
+          "type": "azurerm_traffic_manager_profile",
+          "name": "tm",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "global",
+            "name": "tm-ai-platform",
+            "traffic_routing_method": "Performance",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_api_management.apim",
+          "mode": "managed",
+          "type": "azurerm_api_management",
+          "name": "apim",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "location": "eastus2",
+            "name": "apim-ai-platform",
+            "sku_name": "Developer_1",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  }
+}
