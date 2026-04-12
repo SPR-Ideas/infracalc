@@ -44,10 +44,13 @@ Examples:
     parser.add_argument("--format",        "-f",  dest="template_format",
                         choices=["arm","bicep","terraform"],
                         help="Force template format (auto-detected if omitted)")
+    parser.add_argument("--provider",      "-P",
+                        choices=["azure","aws"],
+                        help="Cloud provider (auto-detected from resource types if omitted)")
     parser.add_argument("--params",        "-p",
                         help="Path to parameters file (ARM params JSON or flat key=value JSON)")
-    parser.add_argument("--location",      "-l",  default="eastus",
-                        help="Default Azure region (default: eastus)")
+    parser.add_argument("--location",      "-l",  default=None,
+                        help="Cloud region (default: eastus for Azure, us-east-1 for AWS)")
     parser.add_argument("--currency",      "-c",  default="USD",
                         help="Currency code, e.g. USD EUR GBP (default: USD)")
     parser.add_argument("--output-format", "-o",  dest="out_format",
@@ -68,6 +71,7 @@ Examples:
             template_format  = args.template_format,
             out_format       = args.out_format,
             output_file      = args.output_file,
+            provider         = args.provider,
         )
     except FileNotFoundError as e:
         print(Fore.RED + f"\n[ERROR] File not found: {e}\n")

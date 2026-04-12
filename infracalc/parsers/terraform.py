@@ -124,6 +124,91 @@ TF_TYPE_MAP: dict[str, str] = {
     "azurerm_mssql_managed_instance":       "Microsoft.Sql/managedInstances",
 }
 
+# ── AWS TF type map: aws_* → AWS::Service::Resource ──────────────────────────
+AWS_TF_TYPE_MAP: dict[str, str] = {
+    # Compute
+    "aws_instance":                         "AWS::EC2::Instance",
+    "aws_autoscaling_group":                "AWS::AutoScaling::AutoScalingGroup",
+    "aws_ebs_volume":                       "AWS::EC2::Volume",
+    # Database
+    "aws_db_instance":                      "AWS::RDS::DBInstance",
+    "aws_rds_cluster":                      "AWS::RDS::DBCluster",
+    "aws_elasticache_cluster":              "AWS::ElastiCache::CacheCluster",
+    "aws_elasticache_replication_group":    "AWS::ElastiCache::ReplicationGroup",
+    # Serverless
+    "aws_lambda_function":                  "AWS::Lambda::Function",
+    # Storage
+    "aws_s3_bucket":                        "AWS::S3::Bucket",
+    # Networking
+    "aws_lb":                               "AWS::ElasticLoadBalancingV2::LoadBalancer",
+    "aws_alb":                              "AWS::ElasticLoadBalancingV2::LoadBalancer",
+    "aws_elb":                              "AWS::ElasticLoadBalancing::LoadBalancer",
+    "aws_nat_gateway":                      "AWS::EC2::NatGateway",
+    "aws_eip":                              "AWS::EC2::EIP",
+    # Containers
+    "aws_eks_cluster":                      "AWS::EKS::Cluster",
+    "aws_eks_node_group":                   "AWS::EKS::Nodegroup",
+    "aws_ecr_repository":                   "AWS::ECR::Repository",
+    # Free (VPC-level)
+    "aws_vpc":                              "AWS::EC2::VPC",
+    "aws_subnet":                           "AWS::EC2::Subnet",
+    "aws_security_group":                   "AWS::EC2::SecurityGroup",
+    "aws_internet_gateway":                 "AWS::EC2::InternetGateway",
+    "aws_route_table":                      "AWS::EC2::RouteTable",
+    "aws_vpc_endpoint":                     "AWS::EC2::VPCEndpoint",
+    # Free (IAM/Monitoring)
+    "aws_iam_role":                         "AWS::IAM::Role",
+    "aws_iam_policy":                       "AWS::IAM::Policy",
+    "aws_iam_instance_profile":             "AWS::IAM::InstanceProfile",
+    "aws_cloudwatch_log_group":             "AWS::CloudWatch::LogGroup",
+    "aws_cloudwatch_metric_alarm":          "AWS::CloudWatch::Alarm",
+    # Containers (free cluster)
+    "aws_ecs_cluster":                      "AWS::ECS::Cluster",
+    # Managed services
+    "aws_msk_cluster":                      "AWS::MSK::Cluster",
+    "aws_dynamodb_table":                   "AWS::DynamoDB::Table",
+    "aws_sqs_queue":                        "AWS::SQS::Queue",
+    "aws_sns_topic":                        "AWS::SNS::Topic",
+    "aws_kinesis_stream":                   "AWS::Kinesis::Stream",
+    "aws_cloudfront_distribution":          "AWS::CloudFront::Distribution",
+}
+
+# AWS TF-only free/wiring types (no cost)
+AWS_FREE_TYPES: set[str] = {
+    "aws_subnet",
+    "aws_route_table",
+    "aws_route_table_association",
+    "aws_main_route_table_association",
+    "aws_security_group",
+    "aws_security_group_rule",
+    "aws_internet_gateway",
+    "aws_vpc_endpoint",
+    "aws_iam_role",
+    "aws_iam_role_policy",
+    "aws_iam_role_policy_attachment",
+    "aws_iam_policy",
+    "aws_iam_instance_profile",
+    "aws_cloudwatch_log_group",
+    "aws_cloudwatch_metric_alarm",
+    "aws_ecs_cluster",
+    "aws_key_pair",
+    "aws_lb_listener",
+    "aws_lb_target_group",
+    "aws_lb_target_group_attachment",
+    "aws_autoscaling_attachment",
+    "aws_launch_template",
+    "aws_s3_bucket_policy",
+    "aws_s3_bucket_acl",
+    "aws_s3_bucket_versioning",
+    "aws_s3_bucket_server_side_encryption_configuration",
+    "aws_db_subnet_group",
+    "aws_db_parameter_group",
+    "aws_elasticache_subnet_group",
+    "aws_elasticache_parameter_group",
+    "aws_eks_addon",
+    "aws_ecr_lifecycle_policy",
+}
+
 # ── TF-only glue types that have no billable ARM equivalent ───────────────────
 # These are infrastructure wiring resources (associations, integrations, links).
 # They appear in TF plans but carry zero cost — shown as "Free" in output.
@@ -529,6 +614,133 @@ def _extract_mssql_managed_instance(tf_attrs: dict, _tf_type: str) -> tuple[dict
     return ({"name": sku_name, "tier": tier}, {"storageGB": storage_gb}, "")
 
 
+# ── AWS extractor functions ────────────────────────────────────────────────────
+
+def _extract_aws_instance(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    instance_type = tf_attrs.get("instance_type", "t3.micro")
+    ami           = tf_attrs.get("ami", "")
+    os_type       = "Windows" if "windows" in ami.lower() else "Linux"
+    root_vol      = tf_attrs.get("root_block_device", [{}])
+    root_vol      = root_vol[0] if isinstance(root_vol, list) and root_vol else {}
+    vol_type      = root_vol.get("volume_type", "gp2")
+    vol_size      = root_vol.get("volume_size", 8)
+    return (
+        {},
+        {"instanceType": instance_type, "operatingSystem": os_type,
+         "rootVolumeType": vol_type, "rootVolumeSize": vol_size},
+        "",
+    )
+
+
+def _extract_aws_asg(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    # ASG may reference a launch_template; extract instance_type if present
+    lt = tf_attrs.get("launch_template", [{}])
+    lt = lt[0] if isinstance(lt, list) and lt else {}
+    instance_type  = lt.get("instance_type") or tf_attrs.get("instance_type", "t3.micro")
+    desired        = tf_attrs.get("desired_capacity", 1)
+    return ({}, {"instanceType": instance_type, "desiredCapacity": desired, "operatingSystem": "Linux"}, "")
+
+
+def _extract_ebs_volume(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    return ({}, {"volumeType": tf_attrs.get("type", "gp2"), "sizeGB": tf_attrs.get("size", 8)}, "")
+
+
+def _extract_aws_db_instance(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    return (
+        {},
+        {
+            "instanceClass": tf_attrs.get("instance_class", "db.t3.micro"),
+            "engine":        tf_attrs.get("engine", "mysql"),
+            "multiAZ":       tf_attrs.get("multi_az", False),
+        },
+        "",
+    )
+
+
+def _extract_aws_rds_cluster(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    return ({}, {"engine": tf_attrs.get("engine", "aurora-mysql")}, "")
+
+
+def _extract_elasticache_cluster(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    return (
+        {},
+        {
+            "nodeType":      tf_attrs.get("node_type", "cache.t3.micro"),
+            "engine":        tf_attrs.get("engine", "redis"),
+            "numCacheNodes": tf_attrs.get("num_cache_nodes", 1),
+        },
+        "",
+    )
+
+
+def _extract_elasticache_rg(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    return (
+        {},
+        {
+            "nodeType":               tf_attrs.get("node_type", "cache.t3.micro"),
+            "replicasPerNodeGroup":   tf_attrs.get("replicas_per_node_group", 1),
+            "numNodeGroups":          tf_attrs.get("num_node_groups", 1),
+        },
+        "",
+    )
+
+
+def _extract_lambda(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    return ({}, {"memorySize": tf_attrs.get("memory_size", 128)}, "")
+
+
+def _extract_aws_lb(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    lb_type = tf_attrs.get("load_balancer_type", "application")
+    return ({}, {"loadBalancerType": lb_type}, "")
+
+
+def _extract_aws_nat(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    return ({}, {}, "")
+
+
+def _extract_aws_eks_cluster(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    return ({}, {}, "")
+
+
+def _extract_aws_eks_node_group(tf_attrs: dict, _tf_type: str) -> tuple[dict, dict, str]:
+    instance_types = tf_attrs.get("instance_types", ["t3.medium"])
+    instance_type  = instance_types[0] if instance_types else "t3.medium"
+    scaling        = tf_attrs.get("scaling_config", [{}])
+    scaling        = scaling[0] if isinstance(scaling, list) and scaling else {}
+    desired        = scaling.get("desired_size", 1)
+    return ({}, {"instanceType": instance_type, "desiredSize": desired, "operatingSystem": "Linux"}, "")
+
+
+# ── AWS extractor registry ─────────────────────────────────────────────────────
+AWS_TF_EXTRACTORS: dict[str, Callable] = {
+    "aws_instance":                      _extract_aws_instance,
+    "aws_autoscaling_group":             _extract_aws_asg,
+    "aws_ebs_volume":                    _extract_ebs_volume,
+    "aws_db_instance":                   _extract_aws_db_instance,
+    "aws_rds_cluster":                   _extract_aws_rds_cluster,
+    "aws_elasticache_cluster":           _extract_elasticache_cluster,
+    "aws_elasticache_replication_group": _extract_elasticache_rg,
+    "aws_lambda_function":               _extract_lambda,
+    "aws_lb":                            _extract_aws_lb,
+    "aws_alb":                           _extract_aws_lb,
+    "aws_elb":                           lambda a, t: ({}, {}, ""),
+    "aws_nat_gateway":                   _extract_aws_nat,
+    "aws_eip":                           lambda a, t: ({}, {}, ""),
+    "aws_eks_cluster":                   _extract_aws_eks_cluster,
+    "aws_eks_node_group":                _extract_aws_eks_node_group,
+    "aws_ecr_repository":                lambda a, t: ({}, {}, ""),
+    # Managed services
+    "aws_msk_cluster":                   lambda a, t: ({}, {
+        "numberOfBrokerNodes": a.get("number_of_broker_nodes", 3),
+        "brokerNodeGroupInfo": a.get("broker_node_group_info", [{"instance_type": "kafka.m5.large"}]),
+    }, ""),
+    "aws_dynamodb_table":                lambda a, t: ({}, {"billingMode": a.get("billing_mode", "PROVISIONED")}, ""),
+    "aws_sqs_queue":                     lambda a, t: ({}, {}, ""),
+    "aws_sns_topic":                     lambda a, t: ({}, {}, ""),
+    "aws_kinesis_stream":                lambda a, t: ({}, {"shardCount": a.get("shard_count", 1)}, ""),
+    "aws_cloudfront_distribution":       lambda a, t: ({}, {}, ""),
+}
+
 # Registry: azurerm_* tf_type → extractor function
 TF_EXTRACTORS: dict[str, Callable] = {
     "azurerm_virtual_machine":               _extract_vm,
@@ -640,6 +852,42 @@ class TerraformParser(BaseParser):
             tf_name  = change.get("name", "unnamed")
             tf_attrs = change.get("change", {}).get("after") or {}
 
+            # ── AWS resource? ──────────────────────────────────────────────────
+            if tf_type.startswith("aws_"):
+                aws_type = AWS_TF_TYPE_MAP.get(tf_type)
+                if not aws_type:
+                    if tf_type in AWS_FREE_TYPES:
+                        results.append(NormalizedResource(
+                            cloud="aws", type=tf_type, name=tf_name,
+                            location=tf_attrs.get("region", default_location) or default_location,
+                            kind="_aws_free", raw={"type": tf_type, "name": tf_name},
+                        ))
+                    else:
+                        results.append(NormalizedResource(
+                            cloud="aws", type=tf_type, name=tf_name,
+                            location=tf_attrs.get("region", default_location) or default_location,
+                            raw={"type": tf_type, "name": tf_name, "properties": tf_attrs},
+                        ))
+                    continue
+
+                extractor = AWS_TF_EXTRACTORS.get(tf_type, lambda a, t: ({}, {}, ""))
+                sku_dict, props_dict, kind = extractor(tf_attrs, tf_type)
+                location = tf_attrs.get("region", default_location) or default_location
+
+                results.append(NormalizedResource(
+                    cloud="aws",
+                    type=aws_type,
+                    name=tf_name,
+                    location=location,
+                    sku=sku_dict,
+                    kind=kind,
+                    properties=props_dict,
+                    tags=tf_attrs.get("tags") or {},
+                    raw={"type": tf_type, "name": tf_name, "attrs": tf_attrs},
+                ))
+                continue
+
+            # ── Azure resource ─────────────────────────────────────────────────
             arm_type = TF_TYPE_MAP.get(tf_type)
             if not arm_type:
                 if tf_type in TF_FREE_TYPES:
